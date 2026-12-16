@@ -1,44 +1,56 @@
 "use client";
 
 import React, { useState } from "react";
-import { HiArrowRight } from "react-icons/hi";
+import { HiOutlineArrowRight } from "react-icons/hi";
 import { services, serviceCategories } from "@/data/siteData";
 import { useReveal } from "@/hooks/useReveal";
 
 export default function Services() {
   const [activeCategory, setActiveCategory] = useState("all");
-  const [hoveredId, setHoveredId] = useState<string | null>(null);
   const { ref, isRevealed } = useReveal();
 
-  const filtered = activeCategory === "all"
-    ? services
-    : services.filter((s) => {
-        const catValue = activeCategory.toLowerCase();
-        const title = s.title.toLowerCase();
-        return title.includes(catValue) || catValue.includes(title.split(" ")[0]);
-      });
+  const filtered =
+    activeCategory === "all"
+      ? services
+      : services.filter((s) => s.title === activeCategory);
+
+  const scrollToContact = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault();
+    document.querySelector("#contact")?.scrollIntoView({ behavior: "smooth" });
+  };
 
   return (
-    <section id="services" className={`section-padding bg-[var(--section-alt)] relative overflow-hidden ${isRevealed ? "is-revealed" : ""}`} ref={ref}>
-      <div className="absolute top-40 left-0 w-64 h-64 bg-primary-500/5 rounded-full blur-3xl" />
-      <div className="absolute bottom-40 right-0 w-64 h-64 bg-gold-500/5 rounded-full blur-3xl" />
-
+    <section
+      id="services"
+      ref={ref}
+      className={`section-padding bg-ink-800 text-cream relative overflow-hidden ${
+        isRevealed ? "is-revealed" : ""
+      }`}
+    >
       <div className="container-custom relative z-10">
         {/* Section Header */}
-        <div className="text-center mb-12 reveal reveal-up">
-          <span className="text-gold-500 font-semibold text-sm tracking-widest uppercase">Our Services</span>
-          <h2 className="section-title mt-2">Comprehensive Print & <span className="gold-text">Design Solutions</span></h2>
-          <p className="section-subtitle">From concept to creation, we offer end-to-end printing and design services tailored to your unique requirements.</p>
+        <div className="max-w-3xl mb-10 md:mb-14 reveal reveal-up">
+          <span className="kicker text-gold-400">Our Services</span>
+          <h2 className="display-title text-4xl sm:text-5xl lg:text-6xl mt-4 text-cream">
+            Complete Print &amp; <span className="text-gold-500">Design Solutions</span>
+          </h2>
+          <p className="mt-5 text-base md:text-lg text-cream/65 leading-relaxed">
+            From concept to creation, we offer end-to-end printing and design
+            services tailored to your needs.
+          </p>
         </div>
 
         {/* Category Filter */}
-        <div className="flex flex-wrap justify-center gap-2 mb-12 reveal reveal-up">
+        <div className="flex flex-wrap gap-2 mb-10 reveal reveal-up">
           {serviceCategories.map((cat) => (
-            <button key={cat.value} onClick={() => setActiveCategory(cat.value)}
-              className={`px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 ${
+            <button
+              key={cat.value}
+              type="button"
+              onClick={() => setActiveCategory(cat.value)}
+              className={`px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider transition-all duration-300 border ${
                 activeCategory === cat.value
-                  ? "bg-primary-500 text-white shadow-lg shadow-primary-500/25"
-                  : "bg-white dark:bg-gray-800 text-gray-600 dark:text-gray-400 hover:bg-primary-50 dark:hover:bg-primary-900/20 hover:text-primary-500 dark:hover:text-gold-400 border border-gray-200 dark:border-gray-700"
+                  ? "bg-gold-500 text-ink border-gold-500"
+                  : "bg-transparent text-cream/70 border-cream/15 hover:border-gold-500/60 hover:text-cream"
               }`}
             >
               {cat.label}
@@ -47,48 +59,63 @@ export default function Services() {
         </div>
 
         {/* Services Grid */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
           {filtered.map((service, index) => (
-            <div key={service.id}
-              onMouseEnter={() => setHoveredId(service.id)}
-              onMouseLeave={() => setHoveredId(null)}
-              className={`service-card group relative p-6 rounded-2xl bg-white dark:bg-[#1a1a1a] border border-gray-200 dark:border-gray-700 gold-glow-hover reveal reveal-up reveal-delay-${Math.min(index + 1, 6)}`}
+            <article
+              key={service.id}
+              className={`group flex flex-col rounded-xl bg-cream/[0.04] border border-cream/10 p-6 transition-all duration-300 hover:border-gold-500/50 hover:bg-cream/[0.07] hover:-translate-y-1 reveal reveal-up reveal-delay-${Math.min(
+                (index % 4) + 1,
+                6
+              )}`}
             >
-              <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-primary-500/5 to-gold-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-
-              <div className="relative mb-4">
-                <div className={`w-14 h-14 rounded-xl flex items-center justify-center text-2xl transition-all duration-300 ${hoveredId === service.id ? "scale-110" : ""} bg-primary-50 dark:bg-primary-900/30 group-hover:bg-primary-100 dark:group-hover:bg-primary-900/50`}>
+              <div className="flex items-start justify-between mb-4">
+                <span className="w-12 h-12 rounded-lg bg-gold-500/10 border border-gold-500/20 flex items-center justify-center text-2xl">
                   {service.icon}
-                </div>
+                </span>
+                <span className="font-display text-2xl font-bold text-cream/15 group-hover:text-gold-500/40 transition-colors">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
               </div>
 
-              <div className="relative">
-                <h3 className="text-lg font-bold font-heading text-charcoal dark:text-white mb-2 group-hover:text-primary-500 dark:group-hover:text-gold-400 transition-colors duration-300">{service.title}</h3>
-                <p className="text-sm text-gray-500 dark:text-gray-400 leading-relaxed mb-4 line-clamp-3">{service.description}</p>
-                <div className="space-y-1.5 mb-4">
-                  {service.features.map((feature) => (
-                    <div key={feature} className="flex items-center gap-2 text-xs text-gray-500 dark:text-gray-400">
-                      <span className="w-1.5 h-1.5 rounded-full bg-gold-500/60 flex-shrink-0" />
-                      {feature}
-                    </div>
-                  ))}
-                </div>
-              </div>
+              <h3 className="font-display text-xl font-bold uppercase tracking-wide text-cream mb-2 group-hover:text-gold-400 transition-colors">
+                {service.title}
+              </h3>
+              <p className="text-sm text-cream/60 leading-relaxed mb-4">
+                {service.description}
+              </p>
 
-              <div className="relative flex items-center gap-2 text-xs font-medium text-primary-500 dark:text-gold-400 group-hover:gap-3 transition-all duration-300">
-                <span>Learn More</span>
-                <HiArrowRight className="w-3.5 h-3.5" />
-              </div>
-            </div>
+              <ul className="space-y-1.5 mb-5">
+                {service.features.map((feature) => (
+                  <li
+                    key={feature}
+                    className="flex items-center gap-2 text-xs text-cream/55"
+                  >
+                    <span className="w-1.5 h-1.5 rounded-full bg-gold-500 shrink-0" />
+                    {feature}
+                  </li>
+                ))}
+              </ul>
+
+              <a
+                href="#contact"
+                onClick={scrollToContact}
+                className="mt-auto inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-gold-400 hover:gap-3 transition-all"
+              >
+                Enquire Now
+                <HiOutlineArrowRight className="w-3.5 h-3.5" />
+              </a>
+            </article>
           ))}
         </div>
 
         {/* Bottom CTA */}
-        <div className="text-center mt-12 reveal reveal-up">
-          <p className="text-gray-500 dark:text-gray-400 mb-4">Don&apos;t see what you&apos;re looking for? We offer custom solutions too.</p>
-          <a href="#contact" onClick={(e) => { e.preventDefault(); document.querySelector("#contact")?.scrollIntoView({ behavior: "smooth" }); }} className="btn-primary group">
+        <div className="mt-12 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 rounded-xl border border-cream/10 bg-cream/[0.04] p-6 reveal reveal-up">
+          <p className="text-cream/70 text-sm md:text-base">
+            Don&apos;t see what you need? We also build custom print solutions.
+          </p>
+          <a href="#contact" onClick={scrollToContact} className="btn-gold group shrink-0">
             Discuss Your Project
-            <HiArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
+            <HiOutlineArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
           </a>
         </div>
       </div>

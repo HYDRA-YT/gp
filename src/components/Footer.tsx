@@ -1,10 +1,16 @@
 "use client";
 
 import React from "react";
-import { HiPhone, HiMail, HiLocationMarker } from "react-icons/hi";
+import Image from "next/image";
+import {
+  HiOutlinePhone,
+  HiOutlineMail,
+  HiOutlineLocationMarker,
+  HiOutlineClock,
+  HiOutlineArrowUp,
+} from "react-icons/hi";
 import { FaFacebookF, FaInstagram, FaLinkedinIn, FaTwitter, FaYoutube } from "react-icons/fa";
 import { siteConfig, services, navbarLinks } from "@/data/siteData";
-import { useReveal } from "@/hooks/useReveal";
 
 const socialLinks = [
   { icon: FaFacebookF, href: siteConfig.social.facebook, label: "Facebook" },
@@ -15,8 +21,6 @@ const socialLinks = [
 ];
 
 export default function Footer() {
-  const { ref, isRevealed } = useReveal();
-
   const handleClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     e.preventDefault();
     const target = document.querySelector(href);
@@ -24,31 +28,44 @@ export default function Footer() {
   };
 
   return (
-    <footer className="relative bg-primary-900 dark:bg-black text-white overflow-hidden">
-      <div className="absolute inset-0 opacity-5">
-        <svg className="w-full h-full" viewBox="0 0 1440 900" fill="none">
-          <path d="M0 100 Q 360 0, 720 100 T 1440 100" stroke="white" strokeWidth="1" />
-          <path d="M0 300 Q 360 200, 720 300 T 1440 300" stroke="white" strokeWidth="0.5" />
-        </svg>
-      </div>
-      <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-gold-500 to-transparent" />
+    <footer className="relative bg-ink-900 text-cream overflow-hidden">
+      <div className="absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-transparent via-gold-500 to-transparent" />
 
-      <div className={`container-custom relative z-10 py-16 md:py-20 ${isRevealed ? "is-revealed" : ""}`} ref={ref}>
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-12">
+      <div className="container-custom relative z-10 py-14 md:py-16">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8">
           {/* Company Info */}
-          <div className="sm:col-span-2 lg:col-span-1 reveal reveal-up">
+          <div className="sm:col-span-2 lg:col-span-4">
             <div className="flex items-center gap-3 mb-4">
-              <div className="w-12 h-12 rounded-xl bg-primary-700 flex items-center justify-center text-white font-bold text-xl font-heading">GP</div>
+              <Image
+                src="/images/logo.png"
+                alt="Guruji Prints logo"
+                width={44}
+                height={44}
+                className="w-11 h-11 object-contain"
+              />
               <div>
-                <h3 className="text-xl font-bold font-heading text-white">{siteConfig.name}</h3>
-                <span className="text-xs text-gold-400 font-medium tracking-widest uppercase">Print & Design</span>
+                <div className="font-display text-xl font-bold uppercase tracking-wide text-cream">
+                  {siteConfig.name}
+                </div>
+                <span className="text-[10px] text-gold-400 font-semibold tracking-[0.2em] uppercase">
+                  Print &amp; Design
+                </span>
               </div>
             </div>
-            <p className="text-gray-400 text-sm leading-relaxed mb-6">Bringing your ideas to life through exceptional print quality and innovative design since 2009.</p>
-            <div className="flex items-center gap-3">
+            <p className="text-sm text-cream/60 leading-relaxed mb-6 max-w-sm">
+              Bringing your ideas to life through quality print and creative
+              design since {siteConfig.established}. Based in Laxmi Nagar, New
+              Delhi and serving clients across India.
+            </p>
+            <div className="flex items-center gap-2.5">
               {socialLinks.map((social) => (
-                <a key={social.label} href={social.href} target="_blank" rel="noopener noreferrer" aria-label={social.label}
-                  className="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center text-white/60 hover:bg-gold-500 hover:text-primary-900 transition-all duration-300"
+                <a
+                  key={social.label}
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={social.label}
+                  className="w-10 h-10 rounded-lg bg-cream/5 border border-cream/10 flex items-center justify-center text-cream/70 hover:bg-gold-500 hover:text-ink hover:border-gold-500 transition-colors"
                 >
                   <social.icon className="w-4 h-4" />
                 </a>
@@ -57,31 +74,48 @@ export default function Footer() {
           </div>
 
           {/* Quick Links */}
-          <div className="reveal reveal-up reveal-delay-1">
-            <h4 className="text-sm font-bold text-gold-400 uppercase tracking-wider mb-4">Quick Links</h4>
-            <ul className="space-y-3">
+          <div className="lg:col-span-2">
+            <h3 className="font-sans text-xs font-semibold text-gold-400 uppercase tracking-[0.18em] mb-4">
+              Quick Links
+            </h3>
+            <ul className="space-y-2.5">
               {navbarLinks.map((link) => (
                 <li key={link.href}>
-                  <a href={link.href} onClick={(e) => handleClick(e, link.href)}
-                    className="text-sm text-gray-400 hover:text-gold-400 transition-colors duration-300 flex items-center gap-2"
+                  <a
+                    href={link.href}
+                    onClick={(e) => handleClick(e, link.href)}
+                    className="text-sm text-cream/65 hover:text-gold-400 transition-colors"
                   >
-                    <span className="w-1 h-1 rounded-full bg-gold-500/50" />{link.label}
+                    {link.label}
                   </a>
                 </li>
               ))}
+              <li>
+                <a
+                  href="#quote"
+                  onClick={(e) => handleClick(e, "#quote")}
+                  className="text-sm text-cream/65 hover:text-gold-400 transition-colors"
+                >
+                  Get a Quote
+                </a>
+              </li>
             </ul>
           </div>
 
           {/* Services */}
-          <div className="reveal reveal-up reveal-delay-2">
-            <h4 className="text-sm font-bold text-gold-400 uppercase tracking-wider mb-4">Our Services</h4>
-            <ul className="space-y-3">
+          <div className="lg:col-span-3">
+            <h3 className="font-sans text-xs font-semibold text-gold-400 uppercase tracking-[0.18em] mb-4">
+              Our Services
+            </h3>
+            <ul className="space-y-2.5">
               {services.slice(0, 8).map((service) => (
                 <li key={service.id}>
-                  <a href="#services" onClick={(e) => handleClick(e, "#services")}
-                    className="text-sm text-gray-400 hover:text-gold-400 transition-colors duration-300 flex items-center gap-2"
+                  <a
+                    href="#services"
+                    onClick={(e) => handleClick(e, "#services")}
+                    className="text-sm text-cream/65 hover:text-gold-400 transition-colors"
                   >
-                    <span className="w-1 h-1 rounded-full bg-gold-500/50" />{service.title}
+                    {service.title}
                   </a>
                 </li>
               ))}
@@ -89,35 +123,66 @@ export default function Footer() {
           </div>
 
           {/* Contact Info */}
-          <div className="reveal reveal-up reveal-delay-3">
-            <h4 className="text-sm font-bold text-gold-400 uppercase tracking-wider mb-4">Contact Us</h4>
-            <ul className="space-y-4">
+          <div className="lg:col-span-3">
+            <h3 className="font-sans text-xs font-semibold text-gold-400 uppercase tracking-[0.18em] mb-4">
+              Contact Us
+            </h3>
+            <ul className="space-y-3.5">
               <li className="flex items-start gap-3">
-                <HiPhone className="w-5 h-5 text-gold-400 flex-shrink-0 mt-0.5" />
-                <a href={`tel:${siteConfig.phone}`} className="text-sm text-gray-400 hover:text-gold-400 transition-colors">{siteConfig.phoneDisplay}</a>
+                <HiOutlinePhone className="w-4 h-4 text-gold-400 shrink-0 mt-1" />
+                <a
+                  href={`tel:${siteConfig.phone}`}
+                  className="text-sm text-cream/70 hover:text-gold-400 transition-colors"
+                >
+                  {siteConfig.phoneDisplay}
+                </a>
+              </li>
+              {siteConfig.emails.map((email) => (
+                <li key={email} className="flex items-start gap-3">
+                  <HiOutlineMail className="w-4 h-4 text-gold-400 shrink-0 mt-1" />
+                  <a
+                    href={`mailto:${email}`}
+                    className="text-sm text-cream/70 hover:text-gold-400 transition-colors break-all"
+                  >
+                    {email}
+                  </a>
+                </li>
+              ))}
+              <li className="flex items-start gap-3">
+                <HiOutlineLocationMarker className="w-4 h-4 text-gold-400 shrink-0 mt-1" />
+                <a
+                  href={siteConfig.googleMapsLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-sm text-cream/70 leading-relaxed hover:text-gold-400 transition-colors"
+                >
+                  {siteConfig.address}
+                </a>
               </li>
               <li className="flex items-start gap-3">
-                <HiMail className="w-5 h-5 text-gold-400 flex-shrink-0 mt-0.5" />
-                <a href={`mailto:${siteConfig.email}`} className="text-sm text-gray-400 hover:text-gold-400 transition-colors">{siteConfig.email}</a>
-              </li>
-              <li className="flex items-start gap-3">
-                <HiLocationMarker className="w-5 h-5 text-gold-400 flex-shrink-0 mt-0.5" />
-                <p className="text-sm text-gray-400 leading-relaxed">{siteConfig.address}</p>
+                <HiOutlineClock className="w-4 h-4 text-gold-400 shrink-0 mt-1" />
+                <span className="text-sm text-cream/70 leading-relaxed">
+                  {siteConfig.hours.weekdays}
+                </span>
               </li>
             </ul>
           </div>
         </div>
       </div>
 
-      <div className="border-t border-white/10">
-        <div className="container-custom py-6">
-          <div className="flex flex-col md:flex-row items-center justify-between gap-4">
-            <p className="text-sm text-gray-500">&copy; {new Date().getFullYear()} {siteConfig.name}. All rights reserved.</p>
-            <div className="flex items-center gap-6 text-sm">
-              <a href="#" className="text-gray-500 hover:text-gold-400 transition-colors">Privacy Policy</a>
-              <a href="#" className="text-gray-500 hover:text-gold-400 transition-colors">Terms of Service</a>
-            </div>
-          </div>
+      <div className="border-t border-cream/10">
+        <div className="container-custom py-5 flex flex-col sm:flex-row items-center justify-between gap-3">
+          <p className="text-xs text-cream/50 text-center sm:text-left">
+            &copy; {new Date().getFullYear()} {siteConfig.name}. All rights reserved.
+          </p>
+          <button
+            type="button"
+            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+            className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-cream/60 hover:text-gold-400 transition-colors"
+          >
+            Back to Top
+            <HiOutlineArrowUp className="w-4 h-4" />
+          </button>
         </div>
       </div>
     </footer>

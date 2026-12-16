@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import Image from "next/image";
 
 export default function LoadingScreen() {
   const [isLoading, setIsLoading] = useState(true);
@@ -18,10 +19,14 @@ export default function LoadingScreen() {
     <div className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-primary-900 loading-screen-fade">
       {/* Animated logo */}
       <div className="text-center animate-loading-fade-in">
-        <div className="w-20 h-20 md:w-24 md:h-24 mx-auto mb-6 rounded-2xl bg-gradient-to-br from-gold-400 to-gold-600 flex items-center justify-center">
-          <span className="text-2xl md:text-3xl font-bold text-primary-900 font-heading">
-            GP
-          </span>
+        <div className="w-20 h-20 md:w-24 md:h-24 mx-auto mb-6">
+          <Image
+            src="/images/logo.png"
+            alt="Guruji Prints logo"
+            width={96}
+            height={96}
+            className="w-full h-full object-contain"
+          />
         </div>
 
         <h1

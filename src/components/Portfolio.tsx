@@ -1,50 +1,102 @@
 "use client";
 
-import React, { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { HiX, HiArrowLeft, HiArrowRight, HiExternalLink } from "react-icons/hi";
+import React, { useState, useEffect, useCallback } from "react";
+import Image from "next/image";
+import {
+  HiX,
+  HiOutlineArrowLeft,
+  HiOutlineArrowRight,
+  HiOutlineExternalLink,
+} from "react-icons/hi";
 import { portfolioItems, categories } from "@/data/siteData";
 import { useReveal } from "@/hooks/useReveal";
 
+type PortfolioItem = (typeof portfolioItems)[number];
+
 export default function Portfolio() {
   const [activeCategory, setActiveCategory] = useState("All");
-  const [selectedProject, setSelectedProject] = useState<(typeof portfolioItems)[0] | null>(null);
-  const [lightboxImageIndex, setLightboxImageIndex] = useState(0);
+  const [selectedProject, setSelectedProject] = useState<PortfolioItem | null>(null);
+  const [imageIndex, setImageIndex] = useState(0);
   const { ref, isRevealed } = useReveal();
 
-  const filtered = activeCategory === "All"
-    ? portfolioItems
-    : portfolioItems.filter((item) => item.category === activeCategory);
+  const filtered =
+    activeCategory === "All"
+      ? portfolioItems
+      : portfolioItems.filter((item) => item.category === activeCategory);
 
-  const openLightbox = (project: (typeof portfolioItems)[0]) => {
+  const openLightbox = (project: PortfolioItem) => {
     setSelectedProject(project);
-    setLightboxImageIndex(0);
-    document.body.style.overflow = "hidden";
+    setImageIndex(0);
   };
 
-  const closeLightbox = () => {
+  const closeLightbox = useCallback(() => {
     setSelectedProject(null);
-    document.body.style.overflow = "";
-  };
+  }, []);
+
+  const nextImage = useCallback(() => {
+    setImageIndex((prev) =>
+      selectedProject ? (prev + 1) % selectedProject.images.length : 0
+    );
+  }, [selectedProject]);
+
+  const prevImage = useCallback(() => {
+    setImageIndex((prev) =>
+      selectedProject
+        ? (prev - 1 + selectedProject.images.length) % selectedProject.images.length
+        : 0
+    );
+  }, [selectedProject]);
+
+  useEffect(() => {
+    document.body.style.overflow = selectedProject ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [selectedProject]);
+
+  useEffect(() => {
+    if (!selectedProject) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") closeLightbox();
+      if (e.key === "ArrowRight") nextImage();
+      if (e.key === "ArrowLeft") prevImage();
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [selectedProject, closeLightbox, nextImage, prevImage]);
 
   return (
-    <section id="portfolio" className={`section-padding bg-[var(--section-bg)] relative overflow-hidden ${isRevealed ? "is-revealed" : ""}`} ref={ref}>
-      <div className="container-custom relative z-10">
+    <section
+      id="portfolio"
+      ref={ref}
+      className={`section-padding bg-cream text-ink relative overflow-hidden ${
+        isRevealed ? "is-revealed" : ""
+      }`}
+    >
+      <div className="container-custom">
         {/* Section Header */}
-        <div className="text-center mb-12 reveal reveal-up">
-          <span className="text-gold-500 font-semibold text-sm tracking-widest uppercase">Our Portfolio</span>
-          <h2 className="section-title mt-2">Featured <span className="gold-text">Projects</span></h2>
-          <p className="section-subtitle">Explore our latest work showcasing the quality and diversity of our printing and design expertise.</p>
+        <div className="max-w-3xl mb-10 md:mb-14 reveal reveal-up">
+          <span className="kicker text-gold-700">Our Portfolio</span>
+          <h2 className="display-title text-4xl sm:text-5xl lg:text-6xl mt-4 text-ink">
+            Featured <span className="text-primary-500">Projects</span>
+          </h2>
+          <p className="mt-5 text-base md:text-lg text-ink/65 leading-relaxed">
+            A look at our recent work and the quality, detail and variety of
+            our print and design services.
+          </p>
         </div>
 
         {/* Category Filter */}
-        <div className="flex flex-wrap justify-center gap-2 mb-10 reveal reveal-up">
+        <div className="flex flex-wrap gap-2 mb-10 reveal reveal-up">
           {categories.map((cat) => (
-            <button key={cat} onClick={() => setActiveCategory(cat)}
-              className={`px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-300 ${
+            <button
+              key={cat}
+              type="button"
+              onClick={() => setActiveCategory(cat)}
+              className={`px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider transition-all duration-300 border ${
                 activeCategory === cat
-                  ? "bg-primary-500 text-white shadow-lg shadow-primary-500/25"
-                  : "bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 hover:bg-primary-50 dark:hover:bg-primary-900/20 hover:text-primary-500 dark:hover:text-gold-400"
+                  ? "bg-ink text-cream border-ink"
+                  : "bg-white text-ink/70 border-ink/15 hover:border-ink/50 hover:text-ink"
               }`}
             >
               {cat}
@@ -52,95 +104,172 @@ export default function Portfolio() {
           ))}
         </div>
 
-        {/* Masonry Grid */}
-        <div className="masonry-grid">
+        {/* Project Grid */}
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6">
           {filtered.map((item, index) => (
-            <div key={item.id} className={`masonry-item reveal reveal-up reveal-delay-${Math.min(index + 1, 6)}`}>
-              <div onClick={() => openLightbox(item)}
-                className="group relative rounded-2xl overflow-hidden cursor-pointer bg-gray-100 dark:bg-gray-800 transition-all duration-300 hover:-translate-y-1"
-              >
-                <div className="relative overflow-hidden" style={{ paddingBottom: `${Math.random() * 20 + 60}%` }}>
-                  <img src={item.images[0]} alt={item.title} loading="lazy"
-                    className="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500">
-                    <div className="absolute bottom-0 left-0 right-0 p-5">
-                      <span className="text-xs font-semibold text-gold-400 uppercase tracking-wider">{item.category}</span>
-                      <h3 className="text-lg font-bold text-white mt-1">{item.title}</h3>
-                      <p className="text-sm text-white/70 mt-1 line-clamp-2">{item.description}</p>
-                      <div className="flex items-center gap-2 mt-3 text-xs text-white/50">
-                        <HiExternalLink className="w-4 h-4" />
-                        <span>Click to view details</span>
-                      </div>
-                    </div>
-                  </div>
+            <button
+              key={item.id}
+              type="button"
+              onClick={() => openLightbox(item)}
+              aria-label={`View details for ${item.title}`}
+              className={`group relative text-left rounded-xl overflow-hidden bg-white border border-ink/10 shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1 reveal reveal-up reveal-delay-${Math.min(
+                (index % 3) + 1,
+                6
+              )}`}
+            >
+              <div className="relative aspect-[4/3] overflow-hidden bg-cream-200">
+                <Image
+                  src={item.images[0]}
+                  alt={item.title}
+                  fill
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                  className="object-cover group-hover:scale-105 transition-transform duration-700"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                <div className="absolute bottom-0 left-0 right-0 p-5 translate-y-3 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300">
+                  <p className="text-sm text-cream/85 line-clamp-2">
+                    {item.description}
+                  </p>
+                  <span className="mt-3 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-gold-400">
+                    View Details
+                    <HiOutlineExternalLink className="w-4 h-4" />
+                  </span>
                 </div>
-                <div className="absolute top-3 left-3 px-3 py-1 rounded-full bg-white/90 dark:bg-black/70 text-xs font-semibold text-primary-500 dark:text-gold-400 backdrop-blur-sm">{item.category}</div>
-                {item.featured && <div className="absolute top-3 right-3 px-3 py-1 rounded-full bg-gold-500 text-xs font-semibold text-primary-900">Featured</div>}
+                <span className="absolute top-3 left-3 rounded-full bg-ink/85 backdrop-blur-sm px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-gold-400">
+                  {item.category}
+                </span>
+                {item.featured && (
+                  <span className="absolute top-3 right-3 rounded-full bg-gold-500 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-ink">
+                    Featured
+                  </span>
+                )}
               </div>
-            </div>
+              <div className="p-5">
+                <h3 className="font-display text-xl font-bold uppercase tracking-wide text-ink group-hover:text-primary-500 transition-colors">
+                  {item.title}
+                </h3>
+                <p className="mt-1 text-xs uppercase tracking-wider text-ink/50 font-medium">
+                  {item.client}
+                </p>
+              </div>
+            </button>
           ))}
         </div>
 
-        {filtered.length === 0 && <div className="text-center py-20"><p className="text-gray-500 dark:text-gray-400 text-lg">No projects found in this category.</p></div>}
+        {filtered.length === 0 && (
+          <div className="text-center py-16">
+            <p className="text-ink/60 text-lg">No projects found in this category.</p>
+          </div>
+        )}
       </div>
 
-      {/* Lightbox - still uses framer-motion for transitions */}
-      <AnimatePresence>
-        {selectedProject && (
-          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[60] lightbox-overlay flex items-center justify-center p-4" onClick={closeLightbox}
+      {/* Lightbox */}
+      {selectedProject && (
+        <div
+          className="fixed inset-0 z-[70] bg-ink/95 backdrop-blur-sm flex items-center justify-center p-4"
+          role="dialog"
+          aria-modal="true"
+          aria-label={selectedProject.title}
+          onClick={closeLightbox}
+        >
+          <div
+            className="relative w-full max-w-4xl max-h-[90vh] bg-cream rounded-2xl overflow-hidden shadow-2xl flex flex-col md:flex-row"
+            onClick={(e) => e.stopPropagation()}
           >
-            <motion.div initial={{ scale: 0.8, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.8, opacity: 0 }}
-              transition={{ type: "spring", damping: 25, stiffness: 300 }}
-              className="relative max-w-4xl w-full max-h-[90vh] bg-white dark:bg-[#1a1a1a] rounded-2xl overflow-hidden shadow-2xl"
-              onClick={(e) => e.stopPropagation()}
+            <button
+              type="button"
+              onClick={closeLightbox}
+              aria-label="Close project details"
+              className="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-ink/80 text-cream flex items-center justify-center hover:bg-ink transition-colors"
             >
-              <button onClick={closeLightbox} className="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-black/50 text-white flex items-center justify-center hover:bg-black/70 transition-colors">
-                <HiX className="w-5 h-5" />
-              </button>
-              <div className="grid md:grid-cols-2 max-h-[90vh]">
-                <div className="relative aspect-[4/3] md:aspect-auto md:min-h-[400px] bg-gray-100 dark:bg-gray-800">
-                  <img src={selectedProject.images[lightboxImageIndex]} alt={selectedProject.title} className="absolute inset-0 w-full h-full object-cover" />
-                  {selectedProject.images.length > 1 && (
-                    <div className="absolute inset-0 flex items-center justify-between px-4">
-                      <button onClick={(e) => { e.stopPropagation(); setLightboxImageIndex((prev) => prev === 0 ? selectedProject.images.length - 1 : prev - 1); }}
-                        className="w-10 h-10 rounded-full bg-black/50 text-white flex items-center justify-center hover:bg-black/70 transition-colors">
-                        <HiArrowLeft className="w-5 h-5" />
-                      </button>
-                      <button onClick={(e) => { e.stopPropagation(); setLightboxImageIndex((prev) => prev === selectedProject.images.length - 1 ? 0 : prev + 1); }}
-                        className="w-10 h-10 rounded-full bg-black/50 text-white flex items-center justify-center hover:bg-black/70 transition-colors">
-                        <HiArrowRight className="w-5 h-5" />
-                      </button>
-                    </div>
-                  )}
-                  <div className="absolute bottom-4 left-4 px-3 py-1.5 rounded-full bg-black/50 text-white text-xs">{lightboxImageIndex + 1} / {selectedProject.images.length}</div>
+              <HiX className="w-5 h-5" />
+            </button>
+
+            {/* Image area */}
+            <div className="relative md:w-1/2 bg-cream-300 aspect-[4/3] md:aspect-auto md:min-h-[420px] shrink-0">
+              <Image
+                src={selectedProject.images[imageIndex]}
+                alt={`${selectedProject.title} — image ${imageIndex + 1}`}
+                fill
+                sizes="(max-width: 768px) 100vw, 50vw"
+                className="object-cover"
+              />
+              {selectedProject.images.length > 1 && (
+                <>
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      prevImage();
+                    }}
+                    aria-label="Previous image"
+                    className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-ink/70 text-cream flex items-center justify-center hover:bg-ink transition-colors"
+                  >
+                    <HiOutlineArrowLeft className="w-5 h-5" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      nextImage();
+                    }}
+                    aria-label="Next image"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-ink/70 text-cream flex items-center justify-center hover:bg-ink transition-colors"
+                  >
+                    <HiOutlineArrowRight className="w-5 h-5" />
+                  </button>
+                  <span className="absolute bottom-3 left-3 rounded-full bg-ink/75 px-3 py-1 text-xs text-cream">
+                    {imageIndex + 1} / {selectedProject.images.length}
+                  </span>
+                </>
+              )}
+            </div>
+
+            {/* Details */}
+            <div className="p-6 md:p-8 overflow-y-auto md:w-1/2">
+              <span className="text-xs font-semibold uppercase tracking-wider text-gold-700">
+                {selectedProject.category}
+              </span>
+              <h3 className="display-title text-3xl text-ink mt-2 mb-4">
+                {selectedProject.title}
+              </h3>
+              <p className="text-ink/65 text-sm leading-relaxed mb-6">
+                {selectedProject.description}
+              </p>
+
+              <div className="mb-6">
+                <h4 className="text-xs font-semibold uppercase tracking-wider text-ink/50 mb-2.5">
+                  Services Used
+                </h4>
+                <div className="flex flex-wrap gap-2">
+                  {selectedProject.services.map((service) => (
+                    <span
+                      key={service}
+                      className="px-3 py-1.5 rounded-full bg-primary-500/10 text-primary-500 text-xs font-medium"
+                    >
+                      {service}
+                    </span>
+                  ))}
                 </div>
-                <div className="p-6 md:p-8 overflow-y-auto">
-                  <span className="text-xs font-semibold text-gold-500 uppercase tracking-wider">{selectedProject.category}</span>
-                  <h3 className="text-2xl font-bold font-heading text-charcoal dark:text-white mt-2 mb-4">{selectedProject.title}</h3>
-                  <p className="text-gray-600 dark:text-gray-400 leading-relaxed mb-6">{selectedProject.description}</p>
-                  <div className="mb-6">
-                    <h4 className="text-sm font-semibold text-charcoal dark:text-white mb-3">Services Used</h4>
-                    <div className="flex flex-wrap gap-2">
-                      {selectedProject.services.map((service) => (
-                        <span key={service} className="px-3 py-1.5 rounded-full bg-primary-50 dark:bg-primary-900/30 text-primary-500 dark:text-gold-400 text-xs font-medium">{service}</span>
-                      ))}
-                    </div>
+              </div>
+
+              <div className="flex items-center gap-3 rounded-xl bg-white border border-ink/10 p-4">
+                <div className="w-11 h-11 rounded-lg bg-primary-500 flex items-center justify-center text-cream font-display font-bold text-lg">
+                  {selectedProject.client.charAt(0)}
+                </div>
+                <div>
+                  <div className="text-[11px] font-semibold uppercase tracking-wider text-ink/50">
+                    Client
                   </div>
-                  <div className="flex items-center gap-3 p-4 rounded-xl bg-gray-50 dark:bg-gray-800/50">
-                    <div className="w-12 h-12 rounded-full bg-primary-100 dark:bg-primary-900/30 flex items-center justify-center text-primary-500 dark:text-gold-400 font-bold">{selectedProject.client.charAt(0)}</div>
-                    <div>
-                      <div className="text-sm font-medium text-charcoal dark:text-white">Client</div>
-                      <div className="text-sm text-gray-500 dark:text-gray-400">{selectedProject.client}</div>
-                    </div>
+                  <div className="text-sm font-medium text-ink">
+                    {selectedProject.client}
                   </div>
                 </div>
               </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 }

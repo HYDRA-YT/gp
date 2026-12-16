@@ -1,4 +1,10 @@
 import { NextResponse } from "next/server";
+import { siteConfig } from "@/data/siteData";
+
+const BUSINESS_EMAILS = (process.env.CONTACT_RECIPIENTS || siteConfig.emails.join(","))
+  .split(",")
+  .map((value) => value.trim())
+  .filter(Boolean);
 
 export async function POST(request: Request) {
   try {
@@ -14,29 +20,61 @@ export async function POST(request: Request) {
       );
     }
 
-    // In production, integrate with an email service like:
-    // - SendGrid (sendgrid.com)
-    // - Resend (resend.com)
-    // - EmailJS (emailjs.com)
-    // - Nodemailer with SMTP
-    //
-    // Example with environment variables:
-    // const sgMail = require('@sendgrid/mail');
-    // sgMail.setApiKey(process.env.SENDGRID_API_KEY);
-    // await sgMail.send({ ... });
+    const isQuote = Boolean(service);
+    const subject = isQuote
+      ? `New Quote Request from ${name}`
+      : `New Contact Message from ${name}`;
 
-    console.log("=== New Inquiry from Guruji Prints Website ===");
-    console.log("Type:", service ? "Quote Request" : "Contact Form");
-    console.log("Name:", name);
-    console.log("Phone:", phone);
-    console.log("Email:", email);
-    console.log("Service:", service || "N/A");
-    console.log("Quantity:", quantity || "N/A");
-    console.log("Requirements:", requirements || "N/A");
-    console.log("Message:", message || "N/A");
-    console.log("==============================================");
+    const emailBody = [
+      `Type: ${isQuote ? "Quote Request" : "Contact Form"}`,
+      `Name: ${name}`,
+      `Phone: ${phone}`,
+      `Email: ${email}`,
+      `Service: ${service || "N/A"}`,
+      `Quantity: ${quantity || "N/A"}`,
+      `Requirements: ${requirements || "N/A"}`,
+      `Message: ${message || "N/A"}`,
+    ].join("\n");
 
-    // Return success
+    // In production, configure an email provider (for example Resend) with
+    // RESEND_API_KEY and send this inquiry to every business address below.
+    const resendKey = process.env.RESEND_API_KEY;
+
+    if (resendKey) {
+      const res = await fetch("https://api.resend.com/emails", {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${resendKey}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          from: process.env.EMAIL_FROM || "Guruji Prints <onboarding@resend.dev>",
+          to: BUSINESS_EMAILS,
+          reply_to: email,
+          subject,
+          text: emailBody,
+        }),
+      });
+
+      if (!res.ok) {
+        const providerError = await res.text();
+        console.error("Email provider error:", providerError);
+        return NextResponse.json(
+          {
+            error:
+              "Could not send your request right now. Please call or email us.",
+          },
+          { status: 502 }
+        );
+      }
+    } else {
+      console.log("=== New Inquiry from Guruji Prints Website ===");
+      console.log("Send to:", BUSINESS_EMAILS.join(", "));
+      console.log("Subject:", subject);
+      console.log(emailBody);
+      console.log("==============================================");
+    }
+
     return NextResponse.json(
       {
         success: true,

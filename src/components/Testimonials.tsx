@@ -1,100 +1,135 @@
 "use client";
 
 import React, { useState, useEffect, useCallback } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { HiStar, HiChevronLeft, HiChevronRight, HiAnnotation } from "react-icons/hi";
+import {
+  HiStar,
+  HiOutlineChevronLeft,
+  HiOutlineChevronRight,
+  HiOutlineChatAlt2,
+} from "react-icons/hi";
 import { testimonials } from "@/data/siteData";
 import { useReveal } from "@/hooks/useReveal";
 
 export default function Testimonials() {
   const [current, setCurrent] = useState(0);
-  const [direction, setDirection] = useState(0);
+  const [paused, setPaused] = useState(false);
   const { ref, isRevealed } = useReveal();
 
   const next = useCallback(() => {
-    setDirection(1);
     setCurrent((prev) => (prev + 1) % testimonials.length);
   }, []);
 
   const prev = useCallback(() => {
-    setDirection(-1);
     setCurrent((prev) => (prev - 1 + testimonials.length) % testimonials.length);
   }, []);
 
   useEffect(() => {
-    const timer = setInterval(next, 5000);
+    if (paused) return;
+    const timer = setInterval(next, 6000);
     return () => clearInterval(timer);
-  }, [next]);
-
-  const variants = {
-    enter: (direction: number) => ({ x: direction > 0 ? 300 : -300, opacity: 0 }),
-    center: { x: 0, opacity: 1 },
-    exit: (direction: number) => ({ x: direction > 0 ? -300 : 300, opacity: 0 }),
-  };
+  }, [next, paused]);
 
   const testimonial = testimonials[current];
 
   return (
-    <section id="testimonials" className={`section-padding bg-[var(--section-alt)] relative overflow-hidden ${isRevealed ? "is-revealed" : ""}`} ref={ref}>
-      <div className="absolute top-20 left-10 w-72 h-72 bg-primary-500/5 rounded-full blur-3xl" />
-      <div className="absolute bottom-20 right-10 w-72 h-72 bg-gold-500/5 rounded-full blur-3xl" />
-
+    <section
+      id="testimonials"
+      ref={ref}
+      className={`section-padding bg-primary-900 text-cream relative overflow-hidden ${
+        isRevealed ? "is-revealed" : ""
+      }`}
+    >
       <div className="container-custom relative z-10">
         {/* Section Header */}
-        <div className="text-center mb-16 reveal reveal-up">
-          <span className="text-gold-500 font-semibold text-sm tracking-widest uppercase">Testimonials</span>
-          <h2 className="section-title mt-2">What Our <span className="gold-text">Clients Say</span></h2>
-          <p className="section-subtitle">Don&apos;t just take our word for it. Here&apos;s what our clients have to say about working with Guruji Prints.</p>
+        <div className="max-w-3xl mb-12 reveal reveal-up">
+          <span className="kicker text-gold-400">Testimonials</span>
+          <h2 className="display-title text-4xl sm:text-5xl lg:text-6xl mt-4 text-cream">
+            What Our <span className="text-gold-500">Clients Say</span>
+          </h2>
+          <p className="mt-5 text-base md:text-lg text-cream/70 leading-relaxed">
+            Read what our clients say about working with Guruji Prints.
+          </p>
         </div>
 
-        {/* Testimonial Carousel */}
-        <div className="max-w-3xl mx-auto relative reveal reveal-up">
-          <div className="relative min-h-[320px] md:min-h-[280px] flex items-center justify-center">
-            <AnimatePresence mode="wait" custom={direction}>
-              <motion.div key={current} custom={direction} variants={variants} initial="enter" animate="center" exit="exit"
-                transition={{ type: "spring", damping: 25, stiffness: 200 }} className="absolute w-full"
-              >
-                <div className="relative p-8 md:p-10 rounded-2xl bg-white dark:bg-[#1a1a1a] border border-gray-200 dark:border-gray-700 shadow-xl">
-                  <div className="absolute -top-4 -left-4 w-12 h-12 rounded-full bg-primary-500 flex items-center justify-center text-white shadow-lg">
-                    <HiAnnotation className="w-5 h-5 rotate-180" />
-                  </div>
-                  <div className="flex items-center gap-1 mb-4">
-                    {[...Array(5)].map((_, i) => (
-                      <HiStar key={i} className={`w-5 h-5 ${i < testimonial.rating ? "text-gold-500" : "text-gray-300 dark:text-gray-600"}`} />
-                    ))}
-                  </div>
-                  <p className="text-gray-600 dark:text-gray-300 leading-relaxed text-base md:text-lg italic mb-6">&ldquo;{testimonial.content}&rdquo;</p>
-                  <div className="flex items-center gap-4">
-                    <div className="w-14 h-14 rounded-full bg-gradient-to-br from-primary-500 to-primary-700 flex items-center justify-center text-white font-bold text-lg shadow-md">{testimonial.avatar}</div>
-                    <div>
-                      <h4 className="font-bold text-charcoal dark:text-white">{testimonial.name}</h4>
-                      <p className="text-sm text-gray-500 dark:text-gray-400">{testimonial.role}</p>
-                      <span className="text-xs text-gold-500 font-medium">{testimonial.industry}</span>
-                    </div>
-                  </div>
-                </div>
-              </motion.div>
-            </AnimatePresence>
+        {/* Testimonial Card */}
+        <div
+          className="max-w-3xl reveal reveal-up"
+          onMouseEnter={() => setPaused(true)}
+          onMouseLeave={() => setPaused(false)}
+        >
+          <div
+            key={testimonial.id}
+            className="rounded-2xl bg-cream/[0.06] border border-cream/15 p-6 sm:p-8 md:p-10"
+          >
+            <div className="flex items-center justify-between gap-4 mb-5">
+              <div className="flex items-center gap-1" aria-label={`${testimonial.rating} out of 5 stars`}>
+                {[...Array(5)].map((_, i) => (
+                  <HiStar
+                    key={i}
+                    className={`w-5 h-5 ${
+                      i < testimonial.rating ? "text-gold-500" : "text-cream/20"
+                    }`}
+                  />
+                ))}
+              </div>
+              <HiOutlineChatAlt2 className="w-8 h-8 text-gold-500/60" />
+            </div>
+
+            <blockquote className="text-base sm:text-lg md:text-xl text-cream/90 leading-relaxed">
+              &ldquo;{testimonial.content}&rdquo;
+            </blockquote>
+
+            <div className="mt-7 flex items-center gap-4">
+              <div className="w-12 h-12 rounded-full bg-gold-500 flex items-center justify-center text-ink font-display font-bold text-lg shrink-0">
+                {testimonial.avatar}
+              </div>
+              <div className="min-w-0">
+                <div className="font-semibold text-cream">{testimonial.name}</div>
+                <div className="text-sm text-cream/60">{testimonial.role}</div>
+              </div>
+              <span className="ml-auto hidden sm:inline-flex rounded-full border border-gold-500/30 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-gold-400">
+                {testimonial.industry}
+              </span>
+            </div>
           </div>
 
-          <div className="flex items-center justify-center gap-4 mt-8">
-            <button onClick={prev}
-              className="w-12 h-12 rounded-full bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 flex items-center justify-center text-charcoal dark:text-white hover:bg-primary-50 dark:hover:bg-primary-900/30 hover:border-primary-500/50 transition-all duration-300 shadow-md"
-            >
-              <HiChevronLeft className="w-5 h-5" />
-            </button>
+          {/* Controls */}
+          <div className="flex items-center justify-between gap-4 mt-6">
             <div className="flex items-center gap-2">
-              {testimonials.map((_, i) => (
-                <button key={i} onClick={() => { setDirection(i > current ? 1 : -1); setCurrent(i); }}
-                  className={`transition-all duration-300 rounded-full ${i === current ? "w-8 h-3 bg-primary-500" : "w-3 h-3 bg-gray-300 dark:bg-gray-600 hover:bg-gray-400 dark:hover:bg-gray-500"}`}
+              <button
+                type="button"
+                onClick={prev}
+                aria-label="Previous testimonial"
+                className="w-11 h-11 rounded-full border border-cream/20 text-cream flex items-center justify-center hover:bg-gold-500 hover:text-ink hover:border-gold-500 transition-colors"
+              >
+                <HiOutlineChevronLeft className="w-5 h-5" />
+              </button>
+              <button
+                type="button"
+                onClick={next}
+                aria-label="Next testimonial"
+                className="w-11 h-11 rounded-full border border-cream/20 text-cream flex items-center justify-center hover:bg-gold-500 hover:text-ink hover:border-gold-500 transition-colors"
+              >
+                <HiOutlineChevronRight className="w-5 h-5" />
+              </button>
+            </div>
+
+            <div className="flex items-center gap-2">
+              {testimonials.map((t, i) => (
+                <button
+                  key={t.id}
+                  type="button"
+                  onClick={() => setCurrent(i)}
+                  aria-label={`Show testimonial from ${t.name}`}
+                  aria-current={i === current}
+                  className={`h-2.5 rounded-full transition-all duration-300 ${
+                    i === current
+                      ? "w-7 bg-gold-500"
+                      : "w-2.5 bg-cream/25 hover:bg-cream/50"
+                  }`}
                 />
               ))}
             </div>
-            <button onClick={next}
-              className="w-12 h-12 rounded-full bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 flex items-center justify-center text-charcoal dark:text-white hover:bg-primary-50 dark:hover:bg-primary-900/30 hover:border-primary-500/50 transition-all duration-300 shadow-md"
-            >
-              <HiChevronRight className="w-5 h-5" />
-            </button>
           </div>
         </div>
       </div>
