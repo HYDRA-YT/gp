@@ -1,18 +1,41 @@
+
 import { NextResponse } from "next/server";
 import { siteConfig } from "@/data/siteData";
 
-const BUSINESS_EMAILS = (process.env.CONTACT_RECIPIENTS || siteConfig.emails.join(","))
+export const runtime = "nodejs";
+
+const BUSINESS_EMAILS = (
+  process.env.CONTACT_RECIPIENTS || siteConfig.emails.join(",")
+)
   .split(",")
   .map((value) => value.trim())
   .filter(Boolean);
 
+// Keep uploads below Vercel's default request-body limit.
+const MAX_FILE_SIZE = 3 * 1024 * 1024;
+
+const ALLOWED_EXTENSIONS = [
+  ".pdf", ".ai", ".psd", ".indd",
+  ".png", ".jpg", ".jpeg", ".doc", ".docx",
+];
+
 export async function POST(request: Request) {
   try {
-    const body = await request.json();
-    const { name, phone, email, message, service, quantity, requirements } =
-      body;
+    const form = await request.formData();
 
-    // Validate required fields
+    const getField = (key: string) => {
+      const value = form.get(key);
+      return typeof value === "string" ? value.trim() : "";
+    };
+
+    const name = getField("name");
+    const phone = getField("phone");
+    const email = getField("email");
+    const message = getField("message");
+    const service = getField("service");
+    const quantity = getField("quantity");
+    const requirements = getField("requirements");
+
     if (!name || !phone || !email) {
       return NextResponse.json(
         { error: "Missing required fields" },
@@ -21,6 +44,7 @@ export async function POST(request: Request) {
     }
 
     const isQuote = Boolean(service);
+
     const subject = isQuote
       ? `New Quote Request from ${name}`
       : `New Contact Message from ${name}`;
@@ -36,55 +60,89 @@ export async function POST(request: Request) {
       `Message: ${message || "N/A"}`,
     ].join("\n");
 
-    // In production, configure an email provider (for example Resend) with
-    // RESEND_API_KEY and send this inquiry to every business address below.
     const resendKey = process.env.RESEND_API_KEY;
 
-    if (resendKey) {
-      const res = await fetch("https://api.resend.com/emails", {
-        method: "POST",
-        headers: {
-          Authorization: `Bearer ${resendKey}`,
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          from: process.env.EMAIL_FROM || "Guruji Prints <onboarding@resend.dev>",
-          to: BUSINESS_EMAILS,
-          reply_to: email,
-          subject,
-          text: emailBody,
-        }),
-      });
-
-      if (!res.ok) {
-        const providerError = await res.text();
-        console.error("Email provider error:", providerError);
-        return NextResponse.json(
-          {
-            error:
-              "Could not send your request right now. Please call or email us.",
-          },
-          { status: 502 }
-        );
-      }
-    } else {
-      console.log("=== New Inquiry from Guruji Prints Website ===");
-      console.log("Send to:", BUSINESS_EMAILS.join(", "));
-      console.log("Subject:", subject);
-      console.log(emailBody);
-      console.log("==============================================");
+    if (!resendKey) {
+      throw new Error("RESEND_API_KEY is not configured");
     }
 
-    return NextResponse.json(
-      {
-        success: true,
-        message:
-          "Thank you for your inquiry! We will get back to you within 24 hours.",
+    // Process optional uploaded file.
+    const uploadedFile = form.get("file");
+    const attachments: {
+      filename: string;
+      content: string;
+      content_type: string;
+    }[] = [];
+
+    if (uploadedFile instanceof File && uploadedFile.size > 0) {
+      if (uploadedFile.size > MAX_FILE_SIZE) {
+        return NextResponse.json(
+          { error: "File must be smaller than 3 MB." },
+          { status: 413 }
+        );
+      }
+
+      const extension =
+        "." + (uploadedFile.name.split(".").pop() || "").toLowerCase();
+
+      if (!ALLOWED_EXTENSIONS.includes(extension)) {
+        return NextResponse.json(
+          { error: "Unsupported file type." },
+          { status: 400 }
+        );
+      }
+
+      const buffer = Buffer.from(await uploadedFile.arrayBuffer());
+
+      attachments.push({
+        filename: uploadedFile.name.replace(/[^\w.\-() ]/g, "_"),
+        content: buffer.toString("base64"),
+        content_type:
+          uploadedFile.type || "application/octet-stream",
+      });
+    }
+
+    const emailPayload: Record<string, unknown> = {
+      from:
+        process.env.EMAIL_FROM ||
+        "Guruji Prints <quotes@send.gurujiprints.bond>",
+      to: BUSINESS_EMAILS,
+      reply_to: email,
+      subject,
+      text: emailBody,
+    };
+
+    if (attachments.length > 0) {
+      emailPayload.attachments = attachments;
+    }
+
+    const res = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${resendKey}`,
+        "Content-Type": "application/json",
       },
-      { status: 200 }
-    );
+      body: JSON.stringify(emailPayload),
+    });
+
+    if (!res.ok) {
+      const providerError = await res.text();
+      console.error("Resend error:", providerError);
+
+      return NextResponse.json(
+        { error: "Could not send your request. Please try again." },
+        { status: 502 }
+      );
+    }
+
+    return NextResponse.json({
+      success: true,
+      message: "Your inquiry has been sent successfully!",
+    });
+
   } catch (error) {
     console.error("Contact form error:", error);
+
     return NextResponse.json(
       { error: "Internal server error. Please try again later." },
       { status: 500 }

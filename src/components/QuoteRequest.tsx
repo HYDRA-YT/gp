@@ -29,40 +29,56 @@ export default function QuoteRequest() {
   const [dragOver, setDragOver] = useState(false);
   const { ref, isRevealed } = useReveal();
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setStatus("sending");
-    try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name: formData.name,
-          phone: formData.phone,
-          email: formData.email,
-          service: formData.service,
-          quantity: formData.quantity,
-          requirements: formData.requirements,
-        }),
-      });
-      if (!res.ok) throw new Error("Failed to send");
-      setStatus("sent");
-      setFormData({
-        service: "",
-        quantity: "",
-        requirements: "",
-        name: "",
-        email: "",
-        phone: "",
-        file: null,
-      });
-      setTimeout(() => setStatus("idle"), 5000);
-    } catch (err) {
-      console.error("Form submission error:", err);
-      setStatus("error");
-      setTimeout(() => setStatus("idle"), 5000);
+  
+const handleSubmit = async (e: React.FormEvent) => {
+  e.preventDefault();
+  setStatus("sending");
+
+  try {
+    const payload = new FormData();
+
+    payload.append("name", formData.name);
+    payload.append("phone", formData.phone);
+    payload.append("email", formData.email);
+    payload.append("service", formData.service);
+    payload.append("quantity", formData.quantity);
+    payload.append("requirements", formData.requirements);
+
+    if (formData.file) {
+      payload.append("file", formData.file);
     }
-  };
+
+    const res = await fetch("/api/contact", {
+      method: "POST",
+      body: payload,
+    });
+
+    if (!res.ok) {
+      const result = await res.json();
+      throw new Error(result.error || "Failed to send");
+    }
+
+    setStatus("sent");
+
+    setFormData({
+      service: "",
+      quantity: "",
+      requirements: "",
+      name: "",
+      email: "",
+      phone: "",
+      file: null,
+    });
+
+    setTimeout(() => setStatus("idle"), 5000);
+
+  } catch (err) {
+    console.error("Form submission error:", err);
+    setStatus("error");
+    setTimeout(() => setStatus("idle"), 5000);
+  }
+};
+
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
@@ -70,17 +86,33 @@ export default function QuoteRequest() {
     setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
   };
 
-  const handleDrop = useCallback((e: React.DragEvent) => {
-    e.preventDefault();
-    setDragOver(false);
-    const file = e.dataTransfer.files[0];
-    if (file) setFormData((prev) => ({ ...prev, file }));
-  }, []);
+  
+const handleDrop = useCallback((e: React.DragEvent) => {
+  e.preventDefault();
+  setDragOver(false);
+  const file = e.dataTransfer.files[0];
 
-  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (file) setFormData((prev) => ({ ...prev, file }));
-  };
+  if (file && file.size > 3 * 1024 * 1024) {
+    alert("Please upload a file smaller than 3 MB.");
+    return;
+  }
+
+  if (file) setFormData((prev) => ({ ...prev, file }));
+}, []);
+
+
+  
+const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const file = e.target.files?.[0];
+
+  if (file && file.size > 3 * 1024 * 1024) {
+    alert("Please upload a file smaller than 3 MB.");
+    e.target.value = "";
+    return;
+  }
+
+  if (file) setFormData((prev) => ({ ...prev, file }));
+};
 
   return (
     <section
@@ -234,7 +266,7 @@ export default function QuoteRequest() {
                         accept=".pdf,.ai,.psd,.indd,.png,.jpg,.jpeg,.doc,.docx"
                       />
                       <p className="text-xs text-ink/45 mt-1">
-                        PDF, AI, PSD, INDD, PNG, JPG, DOC (Max 50MB)
+                        PDF, AI, PSD, INDD, PNG, JPG, DOC (Max 3MB)
                       </p>
                     </div>
                   )}
