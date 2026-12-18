@@ -31,9 +31,9 @@ export default function Hero() {
       </div>
 
       <div className="container-custom relative z-10">
-        <div className="grid lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+        <div className="max-w-4xl">
           {/* Text side */}
-          <div className="lg:col-span-7">
+          <div>
             <p className="kicker text-gold-400 mb-6">
               Guruji Prints · Since {siteConfig.established} · Laxmi Nagar, New Delhi
             </p>
@@ -108,50 +108,19 @@ export default function Hero() {
             </div>
           </div>
 
-          {/* Visual side */}
-          <div className="lg:col-span-5">
-            <div className="relative">
-              <div
-                className="absolute -inset-3 rounded-2xl border border-gold-500/25 pointer-events-none"
-                aria-hidden="true"
-              />
-              <div className="relative grid gap-4">
-                <div className="relative aspect-[4/3] rounded-xl overflow-hidden bg-cream-200 ring-1 ring-cream/10 shadow-2xl">
-                  <Image
-                    src="/images/suprabhat-dwitiya.jpg"
-                    alt="Suprabhat Dwitiya book cover and back cover designed and printed by Guruji Prints"
-                    fill
-                    priority
-                    sizes="(max-width: 1024px) 100vw, 40vw"
-                    className="object-cover"
-                  />
-                  <span className="absolute top-4 left-4 rounded-full bg-ink/85 backdrop-blur-sm px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-gold-400">
-                    Featured Work · Book Publishing
-                  </span>
-                </div>
+        </div>
 
-                <div className="grid grid-cols-2 gap-4">
-                  <div className="relative aspect-[4/3] rounded-xl overflow-hidden bg-cream-200 ring-1 ring-cream/10 shadow-xl">
-                    <Image
-                      src="/images/random-catalogue.jpg"
-                      alt="Random Publishing catalogue 2024-25 cover designed by Guruji Prints"
-                      fill
-                      sizes="(max-width: 1024px) 50vw, 20vw"
-                      className="object-cover"
-                    />
-                  </div>
-                  <div className="flex flex-col justify-center rounded-xl bg-cream/5 border border-cream/10 p-5">
-                    <span className="font-display text-4xl md:text-5xl font-bold uppercase text-gold-500 leading-none">
-                      15+
-                    </span>
-                    <span className="mt-2 text-xs font-semibold uppercase tracking-wider text-cream/70">
-                      Years of Print &amp; Design Experience
-                    </span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
+        {/* Banner */}
+        <div className="mt-10 md:mt-12 relative rounded-2xl overflow-hidden ring-1 ring-gold-500/25 shadow-2xl">
+          <Image
+            src="/images/banner.jpeg"
+            alt="Guruji Prints — Composing, Typesetting, Designing, Printing"
+            width={1600}
+            height={467}
+            priority
+            sizes="(max-width: 1280px) 100vw, 1200px"
+            className="w-full h-auto"
+          />
         </div>
 
         {/* Stats strip */}

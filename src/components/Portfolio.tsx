@@ -123,7 +123,7 @@ export default function Portfolio() {
                   alt={item.title}
                   fill
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                  className="object-cover group-hover:scale-105 transition-transform duration-700"
+                  className="object-contain p-2 group-hover:scale-105 transition-transform duration-700"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                 <div className="absolute bottom-0 left-0 right-0 p-5 translate-y-3 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300">
@@ -161,6 +161,27 @@ export default function Portfolio() {
             <p className="text-ink/60 text-lg">No projects found in this category.</p>
           </div>
         )}
+
+        {/* Next one can be yours CTA */}
+        <div className="mt-6 md:mt-8 rounded-xl bg-ink text-cream p-8 md:p-10 flex flex-col md:flex-row md:items-center md:justify-between gap-6 reveal reveal-up">
+          <div>
+            <span className="kicker text-gold-400">Your Project</span>
+            <h3 className="display-title text-2xl sm:text-3xl md:text-4xl mt-2">
+              Next one can be <span className="text-gold-400">yours</span>
+            </h3>
+            <p className="mt-3 text-cream/70 text-sm md:text-base max-w-xl">
+              Have a book, catalogue, brochure or branding job in mind? Tell us
+              what you need and we will get it printed for you.
+            </p>
+          </div>
+          <a
+            href="#quote"
+            className="inline-flex items-center justify-center gap-2 rounded-full bg-gold-500 px-7 py-3.5 text-sm font-semibold uppercase tracking-wider text-ink hover:bg-gold-400 transition-colors shrink-0"
+          >
+            Order Now
+            <HiOutlineArrowRight className="w-4 h-4" />
+          </a>
+        </div>
       </div>
 
       {/* Lightbox */}
@@ -192,8 +213,15 @@ export default function Portfolio() {
                 alt={`${selectedProject.title} — image ${imageIndex + 1}`}
                 fill
                 sizes="(max-width: 768px) 100vw, 50vw"
-                className="object-cover"
+                className="object-contain p-4"
               />
+              {selectedProject.captions?.[imageIndex] && (
+                <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-ink/90 via-ink/60 to-transparent px-4 pb-4 pt-12 pointer-events-none">
+                  <p className="text-sm font-medium text-cream">
+                    {selectedProject.captions[imageIndex]}
+                  </p>
+                </div>
+              )}
               {selectedProject.images.length > 1 && (
                 <>
                   <button
@@ -218,7 +246,7 @@ export default function Portfolio() {
                   >
                     <HiOutlineArrowRight className="w-5 h-5" />
                   </button>
-                  <span className="absolute bottom-3 left-3 rounded-full bg-ink/75 px-3 py-1 text-xs text-cream">
+                  <span className="absolute top-3 left-3 rounded-full bg-ink/75 px-3 py-1 text-xs text-cream">
                     {imageIndex + 1} / {selectedProject.images.length}
                   </span>
                 </>

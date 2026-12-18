@@ -22,10 +22,15 @@ export default function Contact() {
     e.preventDefault();
     setStatus("sending");
     try {
+      const payload = new FormData();
+      payload.append("name", formData.name);
+      payload.append("phone", formData.phone);
+      payload.append("email", formData.email);
+      payload.append("message", formData.message);
+
       const res = await fetch("/api/contact", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData),
+        body: payload,
       });
       if (!res.ok) throw new Error("Failed to send");
       setStatus("sent");
