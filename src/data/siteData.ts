@@ -9,9 +9,9 @@ export const siteConfig = {
   email: "gurujiprints2017@gmail.com",
   emails: ["gurujiprints2017@gmail.com", "gprintsmatter2023@gmail.com"],
   address:
-    "Ground Floor Arora's, GRD Nagar, Behind Apollo Pharmacy, Delhi-110092",
+    "Arora's Ground Floor, GRD Nagar, Laxmi Nagar, Behind Apollo Pharmacy, Delhi-110092",
   addressLines: [
-    "Ground Floor Arora's, GRD Nagar",
+    "Arora's Ground Floor, GRD Nagar, Laxmi Nagar",
     "Behind Apollo Pharmacy, Delhi-110092",
   ],
   hours: {
@@ -25,9 +25,8 @@ export const siteConfig = {
     linkedin: "https://www.linkedin.com/company/gprints/",
   },
   googleMapsEmbed:
-    "https://www.google.com/maps?q=Ground+Floor+Arora's,+GRD+Nagar,+Behind+Apollo+Pharmacy,+Delhi-110092&output=embed",
-  googleMapsLink:
-    "https://www.google.com/maps/search/?api=1&query=Ground+Floor+Arora's+GRD+Nagar+Behind+Apollo+Pharmacy+Delhi+110092",
+    "https://www.google.com/maps?q=Arora's+Ground+Floor,+GRD+Nagar,+Laxmi+Nagar,+Behind+Apollo+Pharmacy,+Delhi-110092&output=embed",
+  googleMapsLink: "https://maps.app.goo.gl/FWhUL6Rp9EaeLDh7A",
 };
 
 export const stats = [

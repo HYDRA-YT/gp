@@ -52,7 +52,7 @@ export const metadata: Metadata = {
       address: {
         "@type": "PostalAddress",
         streetAddress:
-          "Ground Floor Arora's, GRD Nagar, Behind Apollo Pharmacy",
+          "Arora's Ground Floor, GRD Nagar, Laxmi Nagar, Behind Apollo Pharmacy",
         addressLocality: "Delhi",
         addressRegion: "Delhi",
         postalCode: "110092",
