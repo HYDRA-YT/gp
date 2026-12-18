@@ -8,24 +8,26 @@ export const siteConfig = {
   whatsapp: "919811839880",
   email: "gurujiprints2017@gmail.com",
   emails: ["gurujiprints2017@gmail.com", "gprintsmatter2023@gmail.com"],
-  address: "128, Guru Ram Das Nagar, Laxmi Nagar, New Delhi 110092",
-  addressLines: ["128, Guru Ram Das Nagar", "Laxmi Nagar, New Delhi 110092"],
+  address:
+    "Ground Floor Arora's, GRD Nagar, Behind Apollo Pharmacy, Delhi-110092",
+  addressLines: [
+    "Ground Floor Arora's, GRD Nagar",
+    "Behind Apollo Pharmacy, Delhi-110092",
+  ],
   hours: {
     weekdays: "Mon - Sat: 9:00 AM - 7:00 PM",
     sunday: "Sunday: By appointment",
   },
   established: 2009,
   social: {
-    facebook: "https://facebook.com/gurujiprints",
-    instagram: "https://instagram.com/gurujiprints",
-    linkedin: "https://linkedin.com/company/gurujiprints",
-    twitter: "https://twitter.com/gurujiprints",
-    youtube: "https://youtube.com/@gurujiprints",
+    instagram:
+      "https://www.instagram.com/guruji_prints_?bqrl=MTh4ZTV1M2M1ajI5aA==",
+    linkedin: "https://www.linkedin.com/company/gprints/",
   },
   googleMapsEmbed:
-    "https://www.google.com/maps?q=128,+Guru+Ram+Das+Nagar,+Laxmi+Nagar,+New+Delhi+110092&output=embed",
+    "https://www.google.com/maps?q=Ground+Floor+Arora's,+GRD+Nagar,+Behind+Apollo+Pharmacy,+Delhi-110092&output=embed",
   googleMapsLink:
-    "https://www.google.com/maps/search/?api=1&query=128+Guru+Ram+Das+Nagar+Laxmi+Nagar+New+Delhi+110092",
+    "https://www.google.com/maps/search/?api=1&query=Ground+Floor+Arora's+GRD+Nagar+Behind+Apollo+Pharmacy+Delhi+110092",
 };
 
 export const stats = [
@@ -105,12 +107,12 @@ export const services = [
     id: "corporate-branding",
     title: "Corporate Branding",
     description:
-      "Complete branding solutions including stationery, signage, and brand identity materials.",
+      "Complete branding solutions including stationery, brand merchandise, and brand identity materials.",
     icon: "🏢",
     features: [
       "Letterheads & Envelopes",
       "Brand Guidelines",
-      "Signage & Banners",
+      "Brand Merchandise",
       "Corporate Gifts",
     ],
   },
@@ -154,16 +156,42 @@ export const services = [
     ],
   },
   {
-    id: "large-format",
-    title: "Large Format Printing",
+    id: "question-papers",
+    title: "School and College Question Papers (Typesetting + Printing)",
     description:
-      "Large-scale printing for banners, posters, hoardings, and trade show displays.",
-    icon: "🖼️",
+      "Accurate typesetting and secure printing of school and college question papers, exam papers, and related material.",
+    icon: "📝",
     features: [
-      "Banners & Hoardings",
-      "Posters & Standees",
-      "Trade Show Displays",
-      "Vehicle Wraps",
+      "Question Paper Typesetting",
+      "Exam Paper Printing",
+      "School & College Orders",
+      "On-time Delivery",
+    ],
+  },
+  {
+    id: "marriage-invitation-cards",
+    title: "Marriage / Invitation Cards",
+    description:
+      "Elegant wedding and invitation cards with custom designs, fine papers, and premium finishes.",
+    icon: "💌",
+    features: [
+      "Wedding Cards",
+      "Engagement & Reception Cards",
+      "Foil Stamping",
+      "Custom Design",
+    ],
+  },
+  {
+    id: "spiral-wiro-binding",
+    title: "Spiral / Wiro Binding",
+    description:
+      "Neat and durable spiral and wiro binding for reports, theses, project files, manuals, and books.",
+    icon: "📒",
+    features: [
+      "Spiral Binding",
+      "Wiro Binding",
+      "Thesis & Project Reports",
+      "Color & Custom Covers",
     ],
   },
   {
@@ -417,66 +445,44 @@ export const whyChooseUs = [
   },
 ];
 
+// Real reviews from Guruji Prints' Google Maps listing (5.0 rating).
 export const testimonials = [
   {
     id: 1,
-    name: "Priya Sharma",
-    role: "Publisher, Lotus Press",
-    content:
-      "Guruji Prints transformed our manuscript into a stunning book that exceeded all expectations. Their attention to detail, from typesetting to the final binding, was impeccable. Our authors were thrilled with the results!",
+    name: "Google Review",
+    role: "Verified on Google Reviews · Jan 2025",
+    content: "Excellent service and very cooperative staff",
     rating: 5,
-    avatar: "PS",
-    industry: "Publishing",
+    avatar: "G",
+    industry: "Google Reviews",
   },
   {
     id: 2,
-    name: "Rajesh Mehta",
-    role: "Director, Mehta Enterprises",
-    content:
-      "We've been working with Guruji Prints for all our corporate branding needs for over 5 years. Their consistency in quality, timely delivery, and creative input make them an invaluable partner for our business.",
+    name: "Google Review",
+    role: "Verified on Google Reviews · Dec 2025",
+    content: "Outstanding work",
     rating: 5,
-    avatar: "RM",
-    industry: "Corporate",
+    avatar: "G",
+    industry: "Google Reviews",
   },
   {
     id: 3,
-    name: "Ananya Patel",
-    role: "Marketing Head, FreshMart",
-    content:
-      "The packaging design Guruji Prints created for our product line was a game-changer. Sales increased by 40% after the redesign. Their team understood our brand vision perfectly and delivered beyond expectations.",
+    name: "Google Review",
+    role: "Verified on Google Reviews · Jun 2023",
+    content: "Good service. One stop solution!",
     rating: 5,
-    avatar: "AP",
-    industry: "FMCG",
+    avatar: "G",
+    industry: "Google Reviews",
   },
   {
     id: 4,
-    name: "Vikram Singh",
-    role: "Founder, DesignCraft Studio",
+    name: "Google Review",
+    role: "Verified on Google Reviews · Jun 2021",
     content:
-      "As a design studio ourselves, we're very particular about print quality. Guruji Prints is the only vendor we trust with our premium projects. Their color matching and finishing work is truly world-class.",
+      "बहुत अच्छी service है... cheap and best service. Supporting team..... (Very good service... cheap and best service. Supporting team)",
     rating: 5,
-    avatar: "VS",
-    industry: "Design",
-  },
-  {
-    id: 5,
-    name: "Neha Gupta",
-    role: "Event Director, Grand Occasions",
-    content:
-      "From invitation cards to event banners and signage, Guruji Prints handled all our printing needs for our flagship event. Everything was perfect, delivered on time, and within budget. Highly recommended!",
-    rating: 4,
-    avatar: "NG",
-    industry: "Events",
-  },
-  {
-    id: 6,
-    name: "Dr. Arjun Desai",
-    role: "Principal, Bright Future School",
-    content:
-      "We entrusted Guruji Prints with printing our entire curriculum materials for the academic year. The quality, accuracy, and timely delivery were outstanding. They've become our preferred printing partner.",
-    rating: 5,
-    avatar: "AD",
-    industry: "Education",
+    avatar: "G",
+    industry: "Google Reviews",
   },
 ];
 
@@ -500,7 +506,12 @@ export const serviceCategories = [
   { label: "Packaging", value: "Packaging Design" },
   { label: "Magazine Layout", value: "Magazine Layout Design" },
   { label: "Educational Material", value: "Educational Material Printing" },
-  { label: "Large Format", value: "Large Format Printing" },
+  {
+    label: "Question Papers",
+    value: "School and College Question Papers (Typesetting + Printing)",
+  },
+  { label: "Marriage / Invitation Cards", value: "Marriage / Invitation Cards" },
+  { label: "Spiral / Wiro Binding", value: "Spiral / Wiro Binding" },
   { label: "Custom Print", value: "Custom Print Solutions" },
   { label: "Graphic Design", value: "Graphic Design Services" },
 ];

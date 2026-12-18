@@ -2,6 +2,14 @@
 @tailwind components;
 @tailwind utilities;
 
+@font-face {
+  font-family: "Mistral";
+  src: url("/fonts/mistral.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
@@ -10,6 +18,8 @@
 
   body {
     @apply bg-ink text-cream font-sans antialiased;
+    font-family: var(--font-body), "Nirmala UI", "Noto Sans Devanagari",
+      "Mangal", system-ui, sans-serif;
     overflow-x: hidden;
   }
 

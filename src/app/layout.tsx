@@ -19,6 +19,7 @@ const body = Inter({
   display: "swap",
 });
 
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://gurujiprints.com"),
   title: "Guruji Prints | Premium Print, Publishing & Design Services, Laxmi Nagar Delhi",
@@ -50,8 +51,9 @@ export const metadata: Metadata = {
       email: siteConfig.emails[0],
       address: {
         "@type": "PostalAddress",
-        streetAddress: "128, Guru Ram Das Nagar, Laxmi Nagar",
-        addressLocality: "New Delhi",
+        streetAddress:
+          "Ground Floor Arora's, GRD Nagar, Behind Apollo Pharmacy",
+        addressLocality: "Delhi",
         addressRegion: "Delhi",
         postalCode: "110092",
         addressCountry: "IN",
@@ -76,11 +78,7 @@ export const metadata: Metadata = {
           closes: "19:00",
         },
       ],
-      sameAs: [
-        siteConfig.social.facebook,
-        siteConfig.social.instagram,
-        siteConfig.social.linkedin,
-      ],
+      sameAs: [siteConfig.social.instagram, siteConfig.social.linkedin],
       priceRange: "$$",
       description: siteConfig.description,
     }),

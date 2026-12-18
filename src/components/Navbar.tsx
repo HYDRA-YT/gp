@@ -87,11 +87,11 @@ export default function Navbar() {
               className="w-10 h-10 md:w-11 md:h-11 object-contain"
             />
             <span className="flex flex-col leading-none">
-              <span className="font-display text-lg md:text-xl font-bold uppercase tracking-wide text-cream">
+              <span className="font-mistral text-2xl md:text-3xl leading-none text-cream">
                 {siteConfig.name}
               </span>
               <span className="text-[10px] text-gold-400 font-semibold tracking-[0.2em] uppercase mt-0.5">
-                Print &amp; Design
+                Publishers and Printers
               </span>
             </span>
           </a>

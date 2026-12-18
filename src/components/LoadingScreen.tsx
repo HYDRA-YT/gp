@@ -30,7 +30,7 @@ export default function LoadingScreen() {
         </div>
 
         <h1
-          className="text-2xl md:text-3xl font-bold text-white font-heading mb-2 animate-loading-slide-up"
+          className="text-4xl md:text-5xl font-mistral text-white mb-2 animate-loading-slide-up"
           style={{ animationDelay: "0.3s" }}
         >
           Guruji Prints
@@ -40,7 +40,7 @@ export default function LoadingScreen() {
           className="text-gold-400 text-sm md:text-base animate-loading-slide-up"
           style={{ animationDelay: "0.5s" }}
         >
-          Print & Design
+          Publishers and Printers
         </p>
       </div>
 

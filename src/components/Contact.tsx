@@ -181,7 +181,7 @@ export default function Contact() {
                 allowFullScreen
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
-                title="Guruji Prints location — 128, Guru Ram Das Nagar, Laxmi Nagar, New Delhi 110092"
+                title="Guruji Prints location — Ground Floor Arora's, GRD Nagar, Behind Apollo Pharmacy, Delhi-110092"
               />
             </div>
           </div>

@@ -9,15 +9,12 @@ import {
   HiOutlineClock,
   HiOutlineArrowUp,
 } from "react-icons/hi";
-import { FaFacebookF, FaInstagram, FaLinkedinIn, FaTwitter, FaYoutube } from "react-icons/fa";
+import { FaInstagram, FaLinkedinIn } from "react-icons/fa";
 import { siteConfig, services, navbarLinks } from "@/data/siteData";
 
 const socialLinks = [
-  { icon: FaFacebookF, href: siteConfig.social.facebook, label: "Facebook" },
   { icon: FaInstagram, href: siteConfig.social.instagram, label: "Instagram" },
   { icon: FaLinkedinIn, href: siteConfig.social.linkedin, label: "LinkedIn" },
-  { icon: FaTwitter, href: siteConfig.social.twitter, label: "Twitter" },
-  { icon: FaYoutube, href: siteConfig.social.youtube, label: "YouTube" },
 ];
 
 export default function Footer() {
@@ -44,11 +41,11 @@ export default function Footer() {
                 className="w-11 h-11 object-contain"
               />
               <div>
-                <div className="font-display text-xl font-bold uppercase tracking-wide text-cream">
+                <div className="font-mistral text-2xl leading-none text-cream">
                   {siteConfig.name}
                 </div>
                 <span className="text-[10px] text-gold-400 font-semibold tracking-[0.2em] uppercase">
-                  Print &amp; Design
+                  Publishers and Printers
                 </span>
               </div>
             </div>

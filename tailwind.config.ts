@@ -50,6 +50,7 @@ const config: Config = {
       },
       fontFamily: {
         display: ["var(--font-display)", "Arial Narrow", "sans-serif"],
+        mistral: ["Mistral", "Brush Script MT", "cursive"],
         sans: ["var(--font-body)", "system-ui", "sans-serif"],
       },
       maxWidth: {

@@ -90,7 +90,7 @@ export default function Hero() {
                     Visit Us
                   </span>
                   <span className="text-sm font-medium text-cream leading-snug">
-                    Laxmi Nagar, New Delhi 110092
+                    GRD Nagar, Delhi 110092
                   </span>
                 </span>
               </div>
