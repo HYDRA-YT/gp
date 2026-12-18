@@ -1,15 +1,39 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import { HiOutlineArrowRight, HiOutlinePhone, HiOutlineLocationMarker, HiOutlineClock } from "react-icons/hi";
-import { siteConfig, stats } from "@/data/siteData";
+import { siteConfig, stats, portfolioItems } from "@/data/siteData";
 
 export default function Hero() {
   const scrollTo = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     e.preventDefault();
     document.querySelector(href)?.scrollIntoView({ behavior: "smooth" });
   };
+
+  // One slide per project image, so every type of work is shown.
+  const slides = useMemo(
+    () =>
+      portfolioItems.flatMap((item) =>
+        item.images.map((src, index) => ({
+          src,
+          category: item.category,
+          caption: item.captions?.[index] || item.title,
+        }))
+      ),
+    []
+  );
+
+  const [current, setCurrent] = useState(0);
+  const [paused, setPaused] = useState(false);
+
+  useEffect(() => {
+    if (paused || slides.length < 2) return;
+    const timer = setInterval(() => {
+      setCurrent((prev) => (prev + 1) % slides.length);
+    }, 3500);
+    return () => clearInterval(timer);
+  }, [paused, slides.length]);
 
   return (
     <section
@@ -31,9 +55,9 @@ export default function Hero() {
       </div>
 
       <div className="container-custom relative z-10">
-        <div className="max-w-4xl">
+        <div className="grid lg:grid-cols-12 gap-12 lg:gap-10 items-center">
           {/* Text side */}
-          <div>
+          <div className="lg:col-span-7">
             <p className="kicker text-gold-400 mb-6">
               Guruji Prints · Since {siteConfig.established} · Laxmi Nagar, New Delhi
             </p>
@@ -108,6 +132,64 @@ export default function Hero() {
             </div>
           </div>
 
+          {/* Visual side: auto-playing featured projects slideshow */}
+          <div className="lg:col-span-5">
+            <div className="relative">
+              <div
+                className="absolute -inset-3 rounded-2xl border border-gold-500/25 pointer-events-none"
+                aria-hidden="true"
+              />
+              <a
+                href="#portfolio"
+                onClick={(e) => scrollTo(e, "#portfolio")}
+                onMouseEnter={() => setPaused(true)}
+                onMouseLeave={() => setPaused(false)}
+                aria-label="View featured projects"
+                className="block relative aspect-[4/3] rounded-xl overflow-hidden bg-cream-200 ring-1 ring-cream/10 shadow-2xl group"
+              >
+                {slides.map((slide, index) => (
+                  <div
+                    key={slide.src}
+                    aria-hidden={index !== current}
+                    className={`absolute inset-0 transition-opacity duration-700 ${
+                      index === current ? "opacity-100" : "opacity-0"
+                    }`}
+                  >
+                    <Image
+                      src={slide.src}
+                      alt={`${slide.category} — ${slide.caption}`}
+                      fill
+                      priority={index === 0}
+                      sizes="(max-width: 1024px) 100vw, 40vw"
+                      className="object-contain p-4"
+                    />
+                  </div>
+                ))}
+
+                <span className="absolute top-4 left-4 rounded-full bg-ink/85 backdrop-blur-sm px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-gold-400">
+                  Featured · {slides[current].category}
+                </span>
+
+                <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-ink/90 via-ink/60 to-transparent px-4 pb-4 pt-12 pointer-events-none">
+                  <p className="text-sm font-medium text-cream">
+                    {slides[current].caption}
+                  </p>
+                </div>
+
+                {/* Dots */}
+                <div className="absolute bottom-4 right-4 flex items-center gap-1.5">
+                  {slides.map((slide, index) => (
+                    <span
+                      key={slide.src}
+                      className={`h-1.5 rounded-full transition-all duration-300 ${
+                        index === current ? "w-4 bg-gold-500" : "w-1.5 bg-cream/50"
+                      }`}
+                    />
+                  ))}
+                </div>
+              </a>
+            </div>
+          </div>
         </div>
 
         {/* Banner */}
