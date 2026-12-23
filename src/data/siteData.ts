@@ -1,5 +1,7 @@
 export const siteConfig = {
   name: "Guruji Prints",
+  url: "https://gurujiprints.bond",
+  logo: "/images/logo.png",
   tagline: "Bringing Your Ideas to Life Through Print & Design",
   description:
     "Premier printing and design company in Laxmi Nagar, New Delhi offering book publishing, graphic design, branding, and custom print solutions.",
@@ -231,17 +233,17 @@ export const portfolioItems = [
     services: ["Book Publishing", "Cover Design", "Typesetting", "Printing"],
     client: "Amiga Press Inc. · Shivank Prakashan · Centre for Indian Literature",
     images: [
-      "/images/suprabhat-title.jpg",
-      "/images/suprabhat-dwitiya.jpg",
-      "/images/book-administration-management.jpg",
-      "/images/book-advances-biochemistry-biotechnology.jpg",
-      "/images/book-agricultural-biotechnology-forestry-products.jpg",
-      "/images/book-biomechanics-sport-exercise.jpg",
+      "/images/books-3d/suprabhat-title.webp",
+      "/images/books-3d/suprabhat-dwitiya.webp",
+      "/images/books-3d/book-administration-management.webp",
+      "/images/books-3d/book-advances-biochemistry-biotechnology.webp",
+      "/images/books-3d/book-agricultural-biotechnology-forestry-products.webp",
+      "/images/books-3d/book-biomechanics-sport-exercise.webp",
       "/images/book-ias-mains-2026.jpg",
     ],
     captions: [
-      "Suprabhat — cover, spine and back cover",
-      "Suprabhat Dwitiya — cover, spine and back cover",
+      "Suprabhat",
+      "Suprabhat Dwitiya",
       "Administration and Management in School Education",
       "Advances in Biochemistry and Biotechnology",
       "Agricultural Biotechnology, Forestry and Products",
@@ -329,6 +331,79 @@ export const portfolioItems = [
     ],
     featured: false,
   },
+];
+
+// Individual pieces shown when a category is opened.
+export const portfolioProducts = [
+  // Books
+  { id: 1, category: "Books", title: "Suprabhat", image: "/images/books-3d/suprabhat-title.webp" },
+  { id: 2, category: "Books", title: "Suprabhat Dwitiya", image: "/images/books-3d/suprabhat-dwitiya.webp" },
+  { id: 3, category: "Books", title: "Administration and Management in School Education", image: "/images/books-3d/book-administration-management.webp" },
+  { id: 4, category: "Books", title: "Advances in Biochemistry and Biotechnology", image: "/images/books-3d/book-advances-biochemistry-biotechnology.webp" },
+  { id: 5, category: "Books", title: "Agricultural Biotechnology, Forestry and Products", image: "/images/books-3d/book-agricultural-biotechnology-forestry-products.webp" },
+  { id: 6, category: "Books", title: "Biomechanics of Sport and Exercise", image: "/images/books-3d/book-biomechanics-sport-exercise.webp" },
+  { id: 7, category: "Books", title: "IAS Mains-2026, Part I", image: "/images/book-ias-mains-2026.jpg" },
+  { id: 8, category: "Books", title: "Modern Dictionary of Thoughts — D.P.B. Publishing House", image: "/images/books-3d/book-modern-dictionary-of-thoughts.webp" },
+  { id: 9, category: "Books", title: "Ramayan — cover design", image: "/images/books-3d/book-cover-ramayan.webp" },
+  { id: 10, category: "Books", title: "Nuances & Contradictions in Predictive Astrology", image: "/images/books-3d/book-nuances-predictive-astrology.webp" },
+  { id: 11, category: "Books", title: "Devotees of Lord Krishna — title design", image: "/images/books-3d/book-devotees-of-lord-krishna.webp" },
+  { id: 12, category: "Books", title: "Punarvas Online — Samarika title", image: "/images/books-3d/book-punarvas-samarika.webp" },
+  { id: 13, category: "Books", title: "Paramanand Sagar — Saundarya Ka Sagar", image: "/images/books-3d/book-paramanand-sagar.webp" },
+  { id: 14, category: "Books", title: "K.N. Rao Institute of Astrology — Prospectus", image: "/images/books-3d/book-kn-rao-institute-prospectus.webp" },
+  { id: 15, category: "Books", title: "Directory of Members 2023 — Delhi State Booksellers' & Publishers' Association", image: "/images/books-3d/book-directory-dsbba-2023.webp" },
+  { id: 16, category: "Books", title: "Manohar — major overseas publishers", image: "/images/books-3d/book-directory-manohar.webp" },
+  { id: 17, category: "Books", title: "Shree Adhya Educational Books Pvt. Ltd.", image: "/images/books-3d/book-directory-shree-adhya-educational-books.webp" },
+  { id: 18, category: "Books", title: "Heritage Publishers — 50 years of publishing", image: "/images/books-3d/book-directory-heritage-publishers.webp" },
+  { id: 19, category: "Books", title: "Bookswagon — buy best-selling books online", image: "/images/books-3d/book-directory-bookswagon.webp" },
+  { id: 20, category: "Books", title: "Kalp Press — books on history and culture", image: "/images/books-3d/book-directory-kalp-press.webp" },
+  { id: 21, category: "Books", title: "Print Pedia — publishers of education books", image: "/images/books-3d/book-directory-print-pedia.webp" },
+  { id: 22, category: "Books", title: "Balani Infotech Pvt. Ltd. — serving libraries since 2000", image: "/images/books-3d/book-directory-balani-infotech.webp" },
+  { id: 23, category: "Books", title: "Astral International (P) Ltd", image: "/images/books-3d/book-directory-astral-international.webp" },
+  { id: 24, category: "Books", title: "Manohar — major overseas publishers price list", image: "/images/books-3d/book-directory-manohar-overseas.webp" },
+  { id: 25, category: "Books", title: "Viva Group — Viva Books, Viva Education and Viva VOLT", image: "/images/books-3d/book-directory-viva-group.webp" },
+  { id: 26, category: "Books", title: "Indica — books from Indian publishers", image: "/images/books-3d/book-directory-indica-kitabwale.webp" },
+  { id: 27, category: "Books", title: "Achiever — educational books and services", image: "/images/books-3d/book-directory-achiever.webp" },
+  { id: 28, category: "Books", title: "Friends Publications (India)", image: "/images/books-3d/book-directory-friends-publications.webp" },
+  { id: 29, category: "Books", title: "AIETS — books for competitive exams", image: "/images/books-3d/book-directory-aiets.webp" },
+  { id: 30, category: "Books", title: "Kitab — publishing industry solutions", image: "/images/books-3d/book-directory-kitab.webp" },
+  { id: 31, category: "Books", title: "General Book Depot — English and Hindi books", image: "/images/books-3d/book-directory-general-book-depot-1.webp" },
+  { id: 32, category: "Books", title: "General Book Depot — English, Hindi and Sanskrit books", image: "/images/books-3d/book-directory-general-book-depot-2.webp" },
+  { id: 33, category: "Books", title: "IGO Agri Techfarms — agriculture books", image: "/images/books-3d/book-directory-igo-agri-techfarms.webp" },
+  { id: 34, category: "Books", title: "Books and journals distribution services", image: "/images/books-3d/book-directory-publisher-services.webp" },
+  { id: 35, category: "Books", title: "Directory of Members 2023 — Delhi State Booksellers' & Publishers' Association", image: "/images/books-3d/book-directory-dsbba-members-2023.webp" },
+  { id: 36, category: "Books", title: "Directory of Members 2023 — publication page", image: "/images/books-3d/book-directory-colophon-2023.webp" },
+  { id: 37, category: "Books", title: "Encyclopedia multi volume sets", image: "/images/books-3d/book-directory-encyclopedia-multi-volume-sets.webp" },
+  { id: 38, category: "Books", title: "D.P.B. Publishing House — mathematics and science titles", image: "/images/books-3d/book-directory-dpb-publishing-house.webp" },
+  { id: 39, category: "Books", title: "Delhi Book Store — front cover", image: "/images/books-3d/book-directory-delhi-book-store-front.webp" },
+  { id: 40, category: "Books", title: "Delhi Book Store — back page", image: "/images/books-3d/book-directory-delhi-book-store-back.webp" },
+
+  // Catalogues
+  { id: 41, category: "Catalogues", title: "Random Publishing UK Ltd — Catalogue 2024-25 (front)", image: "/images/random-catalogue.jpg" },
+  { id: 42, category: "Catalogues", title: "Random Publishing UK Ltd — Catalogue 2024-25 (back)", image: "/images/random-catalogue-back.jpg" },
+  { id: 43, category: "Catalogues", title: "Amiga Press Inc. — Catalogue 2023-24 (front)", image: "/images/catalogue-amiga-front.jpg" },
+  { id: 44, category: "Catalogues", title: "Amiga Press Inc. — Catalogue 2023-24 (back)", image: "/images/catalogue-amiga-back.jpg" },
+  { id: 45, category: "Catalogues", title: "Amiga Press Inc. — Catalogue 2022-23 (front)", image: "/images/catalogue-amiga-2022.jpg" },
+
+  // Brochures
+  { id: 46, category: "Brochures", title: "Tri-fold brochure — design and print", image: "/images/brochure.jpg" },
+
+  // Flyers & Pamphlets
+  { id: 47, category: "Flyers & Pamphlets", title: "Promotional pamphlet — design and print", image: "/images/pamphlet-1.jpg" },
+  { id: 48, category: "Flyers & Pamphlets", title: "Promotional pamphlet — design and print", image: "/images/pamphlet-2.jpg" },
+
+  // Business Cards
+  { id: 49, category: "Business Cards", title: "Guruji Prints — Composing, Typesetting, Designing & Printing", image: "/images/visiting-cards-1.jpg" },
+  { id: 50, category: "Business Cards", title: "Guruji Prints — General Order Suppliers", image: "/images/visiting-cards-2.jpg" },
+  { id: 51, category: "Business Cards", title: "Deepak Z Mehta — Advocate & Legal Consultant", image: "/images/visiting-cards-deepak-mehta.jpg" },
+  { id: 52, category: "Business Cards", title: "Derby Publishing Inc — Taranjot Singh, Director", image: "/images/visiting-cards-derby-publishing.jpg" },
+  { id: 53, category: "Business Cards", title: "Guruji Prints — Publishers & Printers", image: "/images/visiting-cards-guruji-prints.jpg" },
+  { id: 54, category: "Business Cards", title: "Pioneer Enterprises — Paper Supplier & Distributor", image: "/images/visiting-cards-pioneer-enterprises.jpg" },
+  { id: 55, category: "Business Cards", title: "Rajson Books — Publishers & Printers", image: "/images/visiting-cards-rajson-books.jpg" },
+  { id: 56, category: "Business Cards", title: "Woodbine Publishing Inc — Jaspal Singh, Director", image: "/images/visiting-cards-woodbine-publishing.jpg" },
+
+  // Corporate Branding
+  { id: 57, category: "Corporate Branding", title: "Corporate branding material — carry bags, stationery and more", image: "/images/corporate-branding.jpg" },
+  { id: 58, category: "Corporate Branding", title: "Branded pens and stationery", image: "/images/brand-stationery.jpg" },
 ];
 
 export const categories = [

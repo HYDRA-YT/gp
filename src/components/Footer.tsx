@@ -2,6 +2,8 @@
 
 import React from "react";
 import Image from "next/image";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import {
   HiOutlinePhone,
   HiOutlineMail,
@@ -10,7 +12,8 @@ import {
   HiOutlineArrowUp,
 } from "react-icons/hi";
 import { FaInstagram, FaLinkedinIn } from "react-icons/fa";
-import { siteConfig, services, navbarLinks } from "@/data/siteData";
+import { siteConfig, navbarLinks } from "@/data/siteData";
+import { servicePages } from "@/data/servicePages";
 
 const socialLinks = [
   { icon: FaInstagram, href: siteConfig.social.instagram, label: "Instagram" },
@@ -18,7 +21,12 @@ const socialLinks = [
 ];
 
 export default function Footer() {
+  const pathname = usePathname();
+  const isHome = pathname === "/";
+  const sectionHref = (href: string) => (isHome ? href : `/${href}`);
+
   const handleClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    if (!isHome) return;
     e.preventDefault();
     const target = document.querySelector(href);
     if (target) target.scrollIntoView({ behavior: "smooth" });
@@ -50,9 +58,9 @@ export default function Footer() {
               </div>
             </div>
             <p className="text-sm text-cream/60 leading-relaxed mb-6 max-w-sm">
-              Bringing your ideas to life through quality print and creative
-              design since {siteConfig.established}. Based in Laxmi Nagar, New
-              Delhi and serving clients across India.
+              Bringing your ideas to life through quality printing, creative
+              designing and publishing support since {siteConfig.established}.
+              Based in Laxmi Nagar, New Delhi and serving clients across India.
             </p>
             <div className="flex items-center gap-2.5">
               {socialLinks.map((social) => (
@@ -61,7 +69,7 @@ export default function Footer() {
                   href={social.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label={social.label}
+                  aria-label={`${siteConfig.name} on ${social.label}`}
                   className="w-10 h-10 rounded-lg bg-cream/5 border border-cream/10 flex items-center justify-center text-cream/70 hover:bg-gold-500 hover:text-ink hover:border-gold-500 transition-colors"
                 >
                   <social.icon className="w-4 h-4" />
@@ -72,14 +80,14 @@ export default function Footer() {
 
           {/* Quick Links */}
           <div className="lg:col-span-2">
-            <h3 className="font-sans text-xs font-semibold text-gold-400 uppercase tracking-[0.18em] mb-4">
+            <h2 className="font-sans text-xs font-semibold text-gold-400 uppercase tracking-[0.18em] mb-4">
               Quick Links
-            </h3>
+            </h2>
             <ul className="space-y-2.5">
               {navbarLinks.map((link) => (
                 <li key={link.href}>
                   <a
-                    href={link.href}
+                    href={sectionHref(link.href)}
                     onClick={(e) => handleClick(e, link.href)}
                     className="text-sm text-cream/65 hover:text-gold-400 transition-colors"
                   >
@@ -88,8 +96,16 @@ export default function Footer() {
                 </li>
               ))}
               <li>
+                <Link
+                  href="/portfolio"
+                  className="text-sm text-cream/65 hover:text-gold-400 transition-colors"
+                >
+                  Portfolio Gallery
+                </Link>
+              </li>
+              <li>
                 <a
-                  href="#quote"
+                  href={sectionHref("#quote")}
                   onClick={(e) => handleClick(e, "#quote")}
                   className="text-sm text-cream/65 hover:text-gold-400 transition-colors"
                 >
@@ -101,29 +117,36 @@ export default function Footer() {
 
           {/* Services */}
           <div className="lg:col-span-3">
-            <h3 className="font-sans text-xs font-semibold text-gold-400 uppercase tracking-[0.18em] mb-4">
+            <h2 className="font-sans text-xs font-semibold text-gold-400 uppercase tracking-[0.18em] mb-4">
               Our Services
-            </h3>
+            </h2>
             <ul className="space-y-2.5">
-              {services.slice(0, 8).map((service) => (
-                <li key={service.id}>
-                  <a
-                    href="#services"
-                    onClick={(e) => handleClick(e, "#services")}
+              {servicePages.map((page) => (
+                <li key={page.slug}>
+                  <Link
+                    href={`/services/${page.slug}`}
                     className="text-sm text-cream/65 hover:text-gold-400 transition-colors"
                   >
-                    {service.title}
-                  </a>
+                    {page.navTitle}
+                  </Link>
                 </li>
               ))}
+              <li>
+                <Link
+                  href="/services"
+                  className="text-sm text-cream/65 hover:text-gold-400 transition-colors"
+                >
+                  All Services
+                </Link>
+              </li>
             </ul>
           </div>
 
           {/* Contact Info */}
           <div className="lg:col-span-3">
-            <h3 className="font-sans text-xs font-semibold text-gold-400 uppercase tracking-[0.18em] mb-4">
+            <h2 className="font-sans text-xs font-semibold text-gold-400 uppercase tracking-[0.18em] mb-4">
               Contact Us
-            </h3>
+            </h2>
             <ul className="space-y-3.5">
               <li className="flex items-start gap-3">
                 <HiOutlinePhone className="w-4 h-4 text-gold-400 shrink-0 mt-1" />

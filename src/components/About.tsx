@@ -2,6 +2,7 @@
 
 import React from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { HiOutlineBadgeCheck, HiOutlineLightBulb, HiOutlineHeart, HiOutlineStar } from "react-icons/hi";
 import { stats } from "@/data/siteData";
 import { useReveal } from "@/hooks/useReveal";
@@ -62,7 +63,7 @@ export default function About() {
             <div className="relative rounded-2xl overflow-hidden bg-cream-200 ring-1 ring-ink/10 shadow-xl">
               <div className="relative aspect-[4/3]">
                 <Image
-                  src="/images/suprabhat-title.jpg"
+                  src="/images/books-3d/suprabhat-title.webp"
                   alt="Suprabhat book cover printed by Guruji Prints"
                   fill
                   sizes="(max-width: 1024px) 100vw, 50vw"
@@ -99,6 +100,28 @@ export default function About() {
             <p className="mt-4 text-ink/65 leading-relaxed">
               Our modern facility and creative team let us handle projects of
               any scale — from business cards to complete publishing runs.
+              Explore our{" "}
+              <Link
+                href="/services/printing-services"
+                className="font-semibold text-primary-500 underline decoration-primary-500/30 underline-offset-4 hover:text-primary-700"
+              >
+                printing services
+              </Link>
+              ,{" "}
+              <Link
+                href="/services/graphic-designing-services"
+                className="font-semibold text-primary-500 underline decoration-primary-500/30 underline-offset-4 hover:text-primary-700"
+              >
+                graphic designing services
+              </Link>{" "}
+              and{" "}
+              <Link
+                href="/services/publishing-services"
+                className="font-semibold text-primary-500 underline decoration-primary-500/30 underline-offset-4 hover:text-primary-700"
+              >
+                publishing services
+              </Link>
+              .
             </p>
 
             {/* Values */}

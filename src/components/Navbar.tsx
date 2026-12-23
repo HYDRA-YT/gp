@@ -2,15 +2,23 @@
 
 import React, { useState, useEffect, useCallback } from "react";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import { HiOutlineMenu, HiX, HiOutlinePhone, HiOutlineMail, HiOutlineLocationMarker } from "react-icons/hi";
 import { navbarLinks, siteConfig } from "@/data/siteData";
 
 export default function Navbar() {
+  const pathname = usePathname();
+  const isHome = pathname === "/";
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
 
   useEffect(() => {
+    if (!isHome) {
+      setActiveSection("");
+      return;
+    }
+
     const handleScroll = () => {
       setScrolled(window.scrollY > 24);
 
@@ -30,7 +38,7 @@ export default function Navbar() {
     handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  }, [isHome]);
 
   useEffect(() => {
     document.body.style.overflow = isOpen ? "hidden" : "";
@@ -49,6 +57,10 @@ export default function Navbar() {
 
   const handleClick = useCallback(
     (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+      if (!isHome) {
+        setIsOpen(false);
+        return;
+      }
       e.preventDefault();
       setIsOpen(false);
       const target = document.querySelector(href);
@@ -57,8 +69,10 @@ export default function Navbar() {
         window.history.replaceState(null, "", href);
       }
     },
-    []
+    [isHome]
   );
+
+  const sectionHref = (href: string) => (isHome ? href : `/${href}`);
 
   return (
     <>
@@ -73,7 +87,7 @@ export default function Navbar() {
         <div className="flex items-center justify-between h-16 md:h-20 gap-4">
           {/* Logo */}
           <a
-            href="#home"
+            href={sectionHref("#home")}
             onClick={(e) => handleClick(e, "#home")}
             className="flex items-center gap-2.5 shrink-0 group"
             aria-label="Guruji Prints — Home"
@@ -99,12 +113,13 @@ export default function Navbar() {
           {/* Desktop Nav */}
           <nav className="hidden lg:flex items-center gap-1" aria-label="Main navigation">
             {navbarLinks.map((link) => {
-              const isActive = activeSection === link.href.slice(1);
+              const isActive = isHome && activeSection === link.href.slice(1);
               return (
                 <a
                   key={link.href}
-                  href={link.href}
+                  href={sectionHref(link.href)}
                   onClick={(e) => handleClick(e, link.href)}
+                  aria-current={isActive ? "location" : undefined}
                   className={`relative px-3.5 py-2 text-xs font-semibold uppercase tracking-wider rounded-md transition-colors duration-200 ${
                     isActive
                       ? "text-gold-400"
@@ -130,7 +145,7 @@ export default function Navbar() {
               {siteConfig.phoneDisplay}
             </a>
             <a
-              href="#contact"
+              href={sectionHref("#contact")}
               onClick={(e) => handleClick(e, "#contact")}
               className="hidden lg:inline-flex btn-gold px-5 py-2.5 text-xs"
             >
@@ -162,12 +177,13 @@ export default function Navbar() {
         <div className="container-custom py-8 flex flex-col min-h-full">
           <nav className="flex flex-col" aria-label="Mobile navigation">
             {navbarLinks.map((link) => {
-              const isActive = activeSection === link.href.slice(1);
+              const isActive = isHome && activeSection === link.href.slice(1);
               return (
                 <a
                   key={link.href}
-                  href={link.href}
+                  href={sectionHref(link.href)}
                   onClick={(e) => handleClick(e, link.href)}
+                  aria-current={isActive ? "location" : undefined}
                   className={`py-3.5 border-b border-cream/10 font-display text-2xl font-bold uppercase tracking-wide transition-colors ${
                     isActive ? "text-gold-400" : "text-cream hover:text-gold-400"
                   }`}
@@ -180,7 +196,7 @@ export default function Navbar() {
 
           <div className="mt-8 grid gap-3">
             <a
-              href="#contact"
+              href={sectionHref("#contact")}
               onClick={(e) => handleClick(e, "#contact")}
               className="btn-gold w-full"
             >

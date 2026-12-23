@@ -1,8 +1,18 @@
 import type { Metadata } from "next";
 import { Barlow_Condensed, Inter } from "next/font/google";
 import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
 import WhatsAppButton from "@/components/WhatsAppButton";
-import { siteConfig } from "@/data/siteData";
+import JsonLd from "@/components/JsonLd";
+import {
+  DEFAULT_DESCRIPTION,
+  DEFAULT_KEYWORDS,
+  DEFAULT_TITLE,
+  SITE_NAME,
+  SITE_URL,
+  buildMetadata,
+  globalJsonLd,
+} from "@/lib/seo";
 import "./globals.css";
 
 const display = Barlow_Condensed({
@@ -19,70 +29,30 @@ const body = Inter({
   display: "swap",
 });
 
+const defaultMetadata = buildMetadata({
+  title: DEFAULT_TITLE,
+  description: DEFAULT_DESCRIPTION,
+  path: "/",
+  absoluteTitle: true,
+});
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://gurujiprints.com"),
-  title: "Guruji Prints | Premium Print, Publishing & Design Services, Laxmi Nagar Delhi",
-  description:
-    "Guruji Prints, Laxmi Nagar, New Delhi — book publishing, brochure and catalogue design, packaging, business cards and custom print solutions. Call +91 98118 39880.",
-  keywords:
-    "printing, printing press Laxmi Nagar, design, book publishing, brochure design, catalogue design, business cards, corporate branding, packaging design, New Delhi, Delhi 110092",
-  authors: [{ name: "Guruji Prints" }],
-  openGraph: {
-    title: "Guruji Prints | Premium Print, Publishing & Design Services",
-    description:
-      "Bringing your ideas to life through exceptional print quality and innovative design. Laxmi Nagar, New Delhi.",
-    type: "website",
-    locale: "en_IN",
-    siteName: "Guruji Prints",
+  ...defaultMetadata,
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: DEFAULT_TITLE,
+    template: `%s | ${SITE_NAME}`,
   },
-  robots: {
-    index: true,
-    follow: true,
-  },
-  other: {
-    "application/ld+json": JSON.stringify({
-      "@context": "https://schema.org",
-      "@type": "LocalBusiness",
-      name: "Guruji Prints",
-      "@id": "https://gurujiprints.com",
-      url: "https://gurujiprints.com",
-      telephone: "+91-9811839880",
-      email: siteConfig.emails[0],
-      address: {
-        "@type": "PostalAddress",
-        streetAddress:
-          "Arora's Ground Floor, GRD Nagar, Laxmi Nagar, Behind Apollo Pharmacy",
-        addressLocality: "Delhi",
-        addressRegion: "Delhi",
-        postalCode: "110092",
-        addressCountry: "IN",
-      },
-      geo: {
-        "@type": "GeoCoordinates",
-        latitude: 28.6366,
-        longitude: 77.2777,
-      },
-      openingHoursSpecification: [
-        {
-          "@type": "OpeningHoursSpecification",
-          dayOfWeek: [
-            "Monday",
-            "Tuesday",
-            "Wednesday",
-            "Thursday",
-            "Friday",
-            "Saturday",
-          ],
-          opens: "09:00",
-          closes: "19:00",
-        },
-      ],
-      sameAs: [siteConfig.social.instagram, siteConfig.social.linkedin],
-      priceRange: "$$",
-      description: siteConfig.description,
-    }),
-  },
+  description: DEFAULT_DESCRIPTION,
+  keywords: DEFAULT_KEYWORDS,
+  authors: [{ name: SITE_NAME, url: SITE_URL }],
+  creator: SITE_NAME,
+  publisher: SITE_NAME,
+  category: "Printing, Designing and Publishing",
+  applicationName: SITE_NAME,
+  verification: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
+    ? { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION }
+    : undefined,
 };
 
 export default function RootLayout({
@@ -91,10 +61,18 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${display.variable} ${body.variable}`}>
+    <html lang="en-IN" className={`${display.variable} ${body.variable}`}>
       <body>
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[200] focus:rounded-lg focus:bg-gold-500 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-ink"
+        >
+          Skip to main content
+        </a>
+        <JsonLd data={globalJsonLd()} />
         <Navbar />
         {children}
+        <Footer />
         <WhatsAppButton />
       </body>
     </html>

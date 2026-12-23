@@ -71,18 +71,21 @@ export default function Hero() {
           {/* Text side */}
           <div className="lg:col-span-7">
             <p className="kicker text-gold-400 mb-6">
-              Guruji Prints · Since {siteConfig.established} · Laxmi Nagar, New Delhi
+              Printing · Designing · Publishing · Laxmi Nagar, New Delhi
             </p>
 
-            <h1 className="display-title text-[2.75rem] sm:text-6xl md:text-7xl xl:text-[5.75rem] text-cream">
-              Ideas, Printed
-              <span className="block text-gold-500">To Perfection.</span>
+            <h1 className="display-title text-[2rem] sm:text-4xl md:text-5xl xl:text-[4rem] text-cream">
+              Guruji Prints{" "}
+              <span className="block text-gold-500">– Professional Printing,</span>{" "}
+              <span className="block text-gold-500">Designing &amp;</span>{" "}
+              <span className="block text-gold-500">Publishing Services</span>
             </h1>
 
             <p className="mt-6 text-base md:text-lg text-cream/70 leading-relaxed max-w-xl">
-              {siteConfig.description} From the first manuscript to the final
-              finished copy, we bring your ideas to life with quality you can
-              see and feel.
+              Guruji Prints is a professional printing, designing and publishing
+              studio in Laxmi Nagar, New Delhi. From the first manuscript and
+              cover design to the final finished copy, we bring your ideas to
+              life with quality you can see and feel.
             </p>
 
             <div className="mt-8 flex flex-col sm:flex-row gap-3 sm:gap-4">
@@ -176,7 +179,7 @@ export default function Hero() {
                   >
                     <Image
                       src={slide.src}
-                      alt={`${slide.category} — ${slide.caption}`}
+                      alt={`${slide.caption} — ${slide.category} work by Guruji Prints`}
                       fill
                       priority={index === 0}
                       sizes="(max-width: 1024px) 100vw, 40vw"
@@ -233,10 +236,10 @@ export default function Hero() {
         <div className="mt-10 md:mt-12 relative rounded-2xl overflow-hidden ring-1 ring-gold-500/25 shadow-2xl">
           <Image
             src="/images/banner.jpeg"
-            alt="Guruji Prints — Composing, Typesetting, Designing, Printing"
+            alt="Guruji Prints banner showing composing, typesetting, designing and printing"
             width={1600}
             height={467}
-            priority
+            loading="lazy"
             sizes="(max-width: 1280px) 100vw, 1200px"
             className="w-full h-auto"
           />

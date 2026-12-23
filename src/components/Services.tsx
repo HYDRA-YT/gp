@@ -1,8 +1,10 @@
 "use client";
 
 import React, { useState } from "react";
+import Link from "next/link";
 import { HiOutlineArrowRight } from "react-icons/hi";
 import { services, serviceCategories } from "@/data/siteData";
+import { getServicePageHref } from "@/data/servicePages";
 import { useReveal } from "@/hooks/useReveal";
 
 export default function Services() {
@@ -60,7 +62,9 @@ export default function Services() {
 
         {/* Services Grid */}
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
-          {filtered.map((service, index) => (
+          {filtered.map((service, index) => {
+            const serviceHref = getServicePageHref(service.id);
+            return (
             <article
               key={service.id}
               className={`group flex flex-col rounded-xl bg-cream/[0.04] border border-cream/10 p-6 transition-all duration-300 hover:border-gold-500/50 hover:bg-cream/[0.07] hover:-translate-y-1 reveal reveal-up reveal-delay-${Math.min(
@@ -96,22 +100,41 @@ export default function Services() {
                 ))}
               </ul>
 
-              <a
-                href="#contact"
-                onClick={scrollToContact}
-                className="mt-auto inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-gold-400 hover:gap-3 transition-all"
-              >
-                Enquire Now
-                <HiOutlineArrowRight className="w-3.5 h-3.5" />
-              </a>
+              <div className="mt-auto flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+                {serviceHref && (
+                  <Link
+                    href={serviceHref}
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-cream hover:text-gold-400 transition-colors"
+                  >
+                    Learn More
+                    <HiOutlineArrowRight className="w-3.5 h-3.5" />
+                  </Link>
+                )}
+                <a
+                  href="#contact"
+                  onClick={scrollToContact}
+                  className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-gold-400 hover:gap-3 transition-all"
+                >
+                  Enquire Now
+                  <HiOutlineArrowRight className="w-3.5 h-3.5" />
+                </a>
+              </div>
             </article>
-          ))}
+            );
+          })}
         </div>
 
         {/* Bottom CTA */}
         <div className="mt-12 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 rounded-xl border border-cream/10 bg-cream/[0.04] p-6 reveal reveal-up">
           <p className="text-cream/70 text-sm md:text-base">
-            Don&apos;t see what you need? We also build custom print solutions.
+            Don&apos;t see what you need? We also build custom print solutions.{" "}
+            <Link
+              href="/services"
+              className="font-semibold text-gold-400 underline underline-offset-4 hover:text-gold-300"
+            >
+              Explore all service pages
+            </Link>
+            .
           </p>
           <a href="#contact" onClick={scrollToContact} className="btn-gold group shrink-0">
             Discuss Your Project
