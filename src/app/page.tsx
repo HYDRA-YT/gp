@@ -12,6 +12,7 @@ import JsonLd from "@/components/JsonLd";
 import {
   DEFAULT_DESCRIPTION,
   DEFAULT_TITLE,
+  absoluteUrl,
   buildMetadata,
   breadcrumbSchema,
   webPageSchema,
@@ -31,7 +32,7 @@ const homeGraph = {
       path: "/",
       name: DEFAULT_TITLE,
       description: DEFAULT_DESCRIPTION,
-      breadcrumbId: "https://gurujiprints.bond/#breadcrumb",
+      breadcrumbId: `${absoluteUrl("/")}#breadcrumb`,
     }),
     breadcrumbSchema([{ name: "Home", path: "/" }]),
   ],

@@ -1,6 +1,6 @@
 export const siteConfig = {
   name: "Guruji Prints",
-  url: "https://gurujiprints.bond",
+  url: "https://www.gurujiprints.bond",
   logo: "/images/logo.png",
   tagline: "Bringing Your Ideas to Life Through Print & Design",
   description:

@@ -5,6 +5,7 @@ import JsonLd from "@/components/JsonLd";
 import Portfolio from "@/components/Portfolio";
 import type { Crumb } from "@/lib/seo";
 import {
+  absoluteUrl,
   breadcrumbSchema,
   buildMetadata,
   webPageSchema,
@@ -33,7 +34,7 @@ const pageGraph = {
       name: "Printing, Design and Publishing Portfolio",
       description: META_DESCRIPTION,
       type: "CollectionPage",
-      breadcrumbId: "https://gurujiprints.bond/portfolio#breadcrumb",
+      breadcrumbId: `${absoluteUrl("/portfolio")}#breadcrumb`,
     }),
     breadcrumbSchema(breadcrumbs),
   ],

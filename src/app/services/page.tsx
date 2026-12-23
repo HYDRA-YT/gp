@@ -8,6 +8,7 @@ import ServiceCta from "@/components/ServiceCta";
 import { siteConfig } from "@/data/siteData";
 import { servicePages } from "@/data/servicePages";
 import {
+  absoluteUrl,
   breadcrumbSchema,
   buildMetadata,
   itemListSchema,
@@ -29,8 +30,8 @@ const breadcrumbs: Crumb[] = [
   { name: "Services", path: "/services" },
 ];
 
-const breadcrumbId = "https://gurujiprints.bond/services#breadcrumb";
-const listId = "https://gurujiprints.bond/services#services-list";
+const breadcrumbId = `${absoluteUrl("/services")}#breadcrumb`;
+const listId = `${absoluteUrl("/services")}#services-list`;
 
 const pageGraph = {
   "@context": "https://schema.org",
